@@ -73,25 +73,25 @@
   /* ========== 1. SEARCH ========== */
   var Search = {
     data: [
-      {t:'图书馆更新计划',u:toAbs(ROOT+'library/misc/Update Plan of The Library.html'),k:'图书馆更新计划 Update Plan of The Library 信息文章 提示词'},
-      {t:'在Irikana中融合沙盒与开放世界的尝试',u:toAbs(ROOT+'library/paper/Exploring the Blend of Sandbox and Open-World Design in Irikana.html'),k:'在Irikana中融合沙盒与开放世界的尝试 Exploring the Blend of Sandbox and Open-World Design in Irikana 信息文章 新闻 新闻'},
-      {t:'大失败',u:toAbs(ROOT+'library/paper/The Big Failure.html'),k:'大失败 The Big Failure 信息文章 新闻 新闻'},
-      {t:'庞然大物',u:toAbs(ROOT+'library/paper/A Huge Stuff.html'),k:'庞然大物 A Huge Stuff 信息文章 新闻 新闻'},
-      {t:'本地部署Qwen 3.5 4B',u:toAbs(ROOT+'library/paper/Locally Hosted Qwen 3.5 4B.html'),k:'本地部署Qwen 3.5 4B Locally Hosted Qwen 3.5 4B 信息文章 新闻 新闻'},
-      {t:'Antigravity两周额度耗尽',u:toAbs(ROOT+'library/paper/Two Weekly Limit on Antigravity Ran Out.html'),k:'Antigravity两周额度耗尽 Two Weekly Limit on Antigravity Ran Out 信息文章 新闻 新闻'},
-      {t:'计算生活费记录',u:toAbs(ROOT+'library/paper/Calculate The Allowance Record.html'),k:'计算生活费记录 Calculate The Allowance Record 信息文章 新闻 新闻'},
-      {t:'转向Gemini',u:toAbs(ROOT+'library/paper/Turn to Gemini.html'),k:'转向Gemini Turn to Gemini 信息文章 新闻 新闻'},
-      {t:'IC惊现课程表接口',u:toAbs(ROOT+'library/paper/Schedule API Might Be In INSTLAB Cloud.html'),k:'IC惊现课程表接口 Schedule API Might Be In INSTLAB Cloud 信息文章 新闻 新闻'},
-      {t:'Token均价新史低',u:toAbs(ROOT+'library/paper/A Record Low of Token Average Price.html'),k:'Token均价新史低 A Record Low of Token Average Price 信息文章 新闻 新闻'},
-      {t:'每日编程用量第一部分',u:toAbs(ROOT+'library/misc/Tokens for Every Day Part I.html'),k:'每日编程用量第一部分 Tokens for Every Day Part I 信息文章 动态'},
-      {t:'无人值守开启Opus 5的长任务的尝试',u:toAbs(ROOT+'library/paper/A Test of Opus 5 Long Shot With No One\'s Watch.html'),k:'无人值守开启Opus 5的长任务的尝试 A Test of Opus 5 Long Shot With No One\'s Watch 信息文章 新闻'},
-      {t:'初次使用Claude Code',u:toAbs(ROOT+'library/paper/The First Time to Claude Code.html'),k:'初次使用Claude Code The First Time to Claude Code 信息文章 新闻 新闻'},
-      {t:'最便宜的氛围编程',u:toAbs(ROOT+'library/paper/The Most Cheapest Vibe Coding.html'),k:'最便宜的氛围编程 The Most Cheapest Vibe Coding 信息文章 新闻 新闻'},
-      {t:'SlyWrite实现完全软件内获取更新',u:toAbs(ROOT+'library/paper/Absolute In-app Update Download in SlyWrite.html'),k:'SlyWrite实现完全软件内获取更新 Absolute In-app Update Download in SlyWrite 信息文章 新闻 新闻'},
-      {t:'肉鸽游戏烘焙中',u:toAbs(ROOT+'library/paper/A rogue-like game.html'),k:'肉鸽游戏烘焙中 A rogue-like game 信息文章 新闻 新闻'},
-      {t:'INSTLAB CLOUD Mobile或将问世',u:toAbs(ROOT+'library/paper/INSTLAB CLOUD Mobile Might Come Out Soon.html'),k:'INSTLAB CLOUD Mobile或将问世 INSTLAB CLOUD Mobile Might Come Out Soon 信息文章 新闻 新闻'},
-      {t:'测试文章20260803N1',u:toAbs(ROOT+'library/misc/experimental/Test Paper 20260803N1.html'),k:'测试文章20260803N1 Test Paper 20260803N1 实验性文章'},
-      {t:'SlyWrite的诞生',u:toAbs(ROOT+'library/paper/The Birth of SlyWrite.html'),k:'SlyWrite的诞生 The Birth of SlyWrite 信息文章 新闻'},
+      {t:'图书馆更新计划',u:toAbs(ROOT+'library/misc/updatePlanOfTheLibrary.html'),k:'图书馆更新计划 Update Plan of The Library 信息文章 提示词'},
+      {t:'在Irikana中融合沙盒与开放世界的尝试',u:toAbs(ROOT+'library/paper/exploringTheBlendOfSandboxAndOpenWorldDesignInIrikana.html'),k:'在Irikana中融合沙盒与开放世界的尝试 Exploring the Blend of Sandbox and Open-World Design in Irikana 信息文章 新闻 新闻'},
+      {t:'大失败',u:toAbs(ROOT+'library/paper/theBigFailure.html'),k:'大失败 The Big Failure 信息文章 新闻 新闻'},
+      {t:'庞然大物',u:toAbs(ROOT+'library/paper/aHugeStuff.html'),k:'庞然大物 A Huge Stuff 信息文章 新闻 新闻'},
+      {t:'本地部署Qwen 3.5 4B',u:toAbs(ROOT+'library/paper/locallyHostedQwen354B.html'),k:'本地部署Qwen 3.5 4B Locally Hosted Qwen 3.5 4B 信息文章 新闻 新闻'},
+      {t:'Antigravity两周额度耗尽',u:toAbs(ROOT+'library/paper/twoWeeklyLimitOnAntigravityRanOut.html'),k:'Antigravity两周额度耗尽 Two Weekly Limit on Antigravity Ran Out 信息文章 新闻 新闻'},
+      {t:'计算生活费记录',u:toAbs(ROOT+'library/paper/calculateTheAllowanceRecord.html'),k:'计算生活费记录 Calculate The Allowance Record 信息文章 新闻 新闻'},
+      {t:'转向Gemini',u:toAbs(ROOT+'library/paper/turnToGemini.html'),k:'转向Gemini Turn to Gemini 信息文章 新闻 新闻'},
+      {t:'IC惊现课程表接口',u:toAbs(ROOT+'library/paper/scheduleApiMightBeInInstlabCloud.html'),k:'IC惊现课程表接口 Schedule API Might Be In INSTLAB Cloud 信息文章 新闻 新闻'},
+      {t:'Token均价新史低',u:toAbs(ROOT+'library/paper/aRecordLowOfTokenAveragePrice.html'),k:'Token均价新史低 A Record Low of Token Average Price 信息文章 新闻 新闻'},
+      {t:'每日编程用量第一部分',u:toAbs(ROOT+'library/misc/tokensForEveryDayPartI.html'),k:'每日编程用量第一部分 Tokens for Every Day Part I 信息文章 动态'},
+      {t:'无人值守开启Opus 5的长任务的尝试',u:toAbs(ROOT+'library/paper/aTestOfOpus5LongShotWithNoOnesWatch.html'),k:'无人值守开启Opus 5的长任务的尝试 A Test of Opus 5 Long Shot With No One\'s Watch 信息文章 新闻'},
+      {t:'初次使用Claude Code',u:toAbs(ROOT+'library/paper/theFirstTimeToClaudeCode.html'),k:'初次使用Claude Code The First Time to Claude Code 信息文章 新闻 新闻'},
+      {t:'最便宜的氛围编程',u:toAbs(ROOT+'library/paper/theMostCheapestVibeCoding.html'),k:'最便宜的氛围编程 The Most Cheapest Vibe Coding 信息文章 新闻 新闻'},
+      {t:'SlyWrite实现完全软件内获取更新',u:toAbs(ROOT+'library/paper/absoluteInAppUpdateDownloadInSlyWrite.html'),k:'SlyWrite实现完全软件内获取更新 Absolute In-app Update Download in SlyWrite 信息文章 新闻 新闻'},
+      {t:'肉鸽游戏烘焙中',u:toAbs(ROOT+'library/paper/aRogueLikeGame.html'),k:'肉鸽游戏烘焙中 A rogue-like game 信息文章 新闻 新闻'},
+      {t:'INSTLAB CLOUD Mobile或将问世',u:toAbs(ROOT+'library/paper/instlabCloudMobileMightComeOutSoon.html'),k:'INSTLAB CLOUD Mobile或将问世 INSTLAB CLOUD Mobile Might Come Out Soon 信息文章 新闻 新闻'},
+      {t:'测试文章20260803N1',u:toAbs(ROOT+'library/misc/experimental/testPaper20260803N1.html'),k:'测试文章20260803N1 Test Paper 20260803N1 实验性文章'},
+      {t:'SlyWrite的诞生',u:toAbs(ROOT+'library/paper/theBirthOfSlyWrite.html'),k:'SlyWrite的诞生 The Birth of SlyWrite 信息文章 新闻'},
       {t:'牧羊人图书馆主页',u:toAbs(ROOT+'index.html'),k:'主页 图书馆 入门 规则 功能'},
       {t:'图书馆入门',u:toAbs(ROOT+'library/intro.html'),k:'介绍 牧羊人图书馆 存放知识之地'},
       {t:'图书馆规则',u:toAbs(ROOT+'library/rule.html'),k:'规则 使用规范 注意事项'},
@@ -115,7 +115,7 @@
       {t:'坐立不安',u:toAbs(ROOT+'library/paper/restless.html'),k:'坐立不安 信息文章 新闻'},
       {t:'坐立不安的材料对话',u:toAbs(ROOT+'library/paper/restless-material-dialog.html'),k:'坐立不安 材料 对话 AI'},
       {t:'睡过头',u:toAbs(ROOT+'library/paper/woke-up-late.html'),k:'睡过头 日记 手写文章'},
-      {t:'测试新闻20260802',u:toAbs(ROOT+'library/paper/Test News on 20260802.html'),k:'测试新闻 20260802 信息文章 新闻'},
+      {t:'测试新闻20260802',u:toAbs(ROOT+'library/paper/testNews20260802.html'),k:'测试新闻 20260802 信息文章 新闻'},
       {t:'测试新闻',u:toAbs(ROOT+'library/paper/testNewsOn20260802.html'),k:'测试新闻 信息文章 新闻'},
       {t:'测试文章',u:toAbs(ROOT+'library/misc/experimental/test-article.html'),k:'测试文章 实验性文章 移动端 App'}
     ],
@@ -416,13 +416,67 @@
     },
   };
 
-  /* ========== 2. TOC (内联式，不挤内容) ========== */
+  /* ========== 2. TOC (内联式，不挤内容；自动前置 H2/H3 数字序号) ========== */
   var TOC = {
+    isExcludedHeading: function(h) {
+      if (!h) return true;
+      if (h.classList && h.classList.contains('news-featured-title')) return true;
+      var p = h.parentNode;
+      while (p && p.nodeType === 1) {
+        if (p.classList && (
+          p.classList.contains('sl-pop') ||
+          p.classList.contains('auto-toc') ||
+          p.classList.contains('kh-sidebar') ||
+          p.classList.contains('reader-actions') ||
+          p.classList.contains('sl-history-modal') ||
+          p.classList.contains('news-featured')
+        )) return true;
+        p = p.parentNode;
+      }
+      return false;
+    },
+    hasExplicitPrefix: function(text) {
+      return /^\s*(?:\d+(?:\.\d+)*[.、:：\s]|[一二三四五六七八九十百]+[、.．\s])/.test(text || '');
+    },
+    numberHeadings: function(hs) {
+      var h2Count = 0;
+      var h3Count = 0;
+      for (var i = 0; i < hs.length; i++) {
+        var h = hs[i];
+        if (h.getAttribute('data-sl-numbered') === '1' || h.querySelector('.sl-heading-num')) {
+          if (h.tagName === 'H2') { h2Count++; h3Count = 0; }
+          else { h3Count++; }
+          continue;
+        }
+        var rawText = (h.textContent || '').trim();
+        if (h.tagName === 'H2') {
+          h2Count++;
+          h3Count = 0;
+        } else {
+          h3Count++;
+        }
+        if (this.hasExplicitPrefix(rawText)) continue;
+        var prefix = h.tagName === 'H2'
+          ? (h2Count + '.')
+          : ((h2Count > 0 ? h2Count : 0) + '.' + h3Count);
+        var span = E('span');
+        span.className = 'sl-heading-num';
+        span.textContent = prefix + ' ';
+        h.insertBefore(span, h.firstChild);
+        h.setAttribute('data-sl-numbered', '1');
+      }
+    },
     init: function() {
       if (location.pathname.indexOf('/knowledge-hall/index.html') > -1) return;
       var main = $q('.kh-main') || $q('#main-content') || $q('main') || $q('.content-main');
       if (!main) return;
-      var hs = main.querySelectorAll('h2, h3');
+      var rawHs = main.querySelectorAll('h2, h3');
+      var hs = [];
+      for (var r = 0; r < rawHs.length; r++) {
+        if (!this.isExcludedHeading(rawHs[r])) hs.push(rawHs[r]);
+      }
+      if (!hs.length) return;
+      this.numberHeadings(hs);
       if (hs.length < 2) return;
 
       var nav = E('nav');
@@ -530,10 +584,12 @@
       label.textContent = '读者操作';
       box.appendChild(label);
 
+      var isEn = location.pathname.indexOf('/en/') > -1 || (document.documentElement && document.documentElement.lang === 'en');
       var buttons = E('div');
       buttons.className = 'reader-actions-buttons';
-      buttons.appendChild(this.button('link', '复制链接'));
-      buttons.appendChild(this.button('citation', '复制引用条目'));
+      buttons.appendChild(this.button('link', isEn ? 'Copy Link' : '复制链接'));
+      buttons.appendChild(this.button('citation', isEn ? 'Copy Citation' : '复制引用条目'));
+      buttons.appendChild(this.button('history', isEn ? 'View History' : '查看历史改动'));
       box.appendChild(buttons);
       this.bind(box);
 
@@ -563,6 +619,10 @@
       for (var i = 0; i < buttons.length; i++) {
         buttons[i].addEventListener('click', function() {
           var action = this.getAttribute('data-reader-action');
+          if (action === 'history') {
+            HistoryViewer.open();
+            return;
+          }
           var value = action === 'citation' ? self.citation() : self.url();
           var btn = this;
           copyText(value, function() { self.feedback(btn, true); }, function() { self.feedback(btn, false); });
@@ -870,7 +930,7 @@
   };
 
   /* ========== 8. VERSION ========== */
-  var Ver = { v: 'alpha-027',
+  var Ver = { v: 'alpha-028',
     init: function() {
       var footer = $q('.copyright-color') || $q('footer .copyright-text') || $q('.copyright-text');
       if (!footer || $q('.sl-version')) return;
@@ -991,7 +1051,12 @@
         '.kh-content h2{color:var(--color-text)!important;border-bottom:2px solid var(--color-accent)!important;}' +
         '.kh-content h3{color:var(--color-text-secondary)!important;}.kh-content p{color:var(--color-text-secondary)!important;}' +
         /* 海报新闻的文字不参与正文两端对齐，日期回到中轴 */
-        '.news-featured-info .news-featured-date,.news-featured-info .news-featured-title{text-align:center!important;text-align-last:center!important;text-indent:0!important;}';
+        '.news-featured-info .news-featured-date,.news-featured-info .news-featured-title{text-align:center!important;text-align-last:center!important;text-indent:0!important;}' +
+        '.news-latest-article-banner{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:680px;padding:10px 16px;margin:0 0 16px 0;background-color:var(--color-bg-subtle);border:1px solid var(--color-border);border-left:4px solid var(--color-accent);border-radius:0;text-decoration:none;text-align:left!important;text-indent:0!important;color:var(--color-text);}' +
+        '.news-latest-badge{flex-shrink:0;padding:2px 8px;font-size:12px;font-weight:700;color:var(--color-bg);background-color:var(--color-accent);border-radius:0;}' +
+        '.news-latest-title{flex:1 1 auto;min-width:0;font-size:15px;font-weight:600;color:var(--color-text);}' +
+        '.news-latest-date{flex-shrink:0;font-size:12.5px;color:var(--color-text-light);}' +
+        '.sl-heading-num{font-variant-numeric:tabular-nums;font-weight:700;color:var(--color-accent);margin-right:0.35em;}';
       document.head.appendChild(style);
     }
   };
@@ -2242,6 +2307,354 @@
     }
   };
 
+  /* ========== 20. HISTORY VIEWER（文章历史改动记录与红绿 Diff） ========== */
+  var HistoryViewer = {
+    repoOwner: 'Irikana',
+    repoName: 'Irikana.github.io',
+    cacheKey: 'sl_hist_v1_',
+    activeModal: null,
+    commits: [],
+    snapshots: {},
+    mode: 'text',
+    repoPath: function() {
+      var p = decodeURIComponent(location.pathname || '');
+      var m = p.match(/(?:^|\/)((?:library|knowledge-hall|en|updateLog)\/.+\.html?)$/i);
+      if (m) return m[1];
+      var segs = p.replace(/^\/+/, '').split('/');
+      return segs[segs.length - 1] || 'index.html';
+    },
+    formatDate: function(iso) {
+      if (!iso) return '';
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso);
+      var p = function(n) { return n < 10 ? '0' + n : String(n); };
+      return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    },
+    extractBodyLines: function(html) {
+      try {
+        var doc = new DOMParser().parseFromString(html || '', 'text/html');
+        var root = doc.querySelector('.left-align') || doc.querySelector('.kh-content') || doc.querySelector('.content-main') || doc.querySelector('main') || doc.body;
+        if (!root) return [];
+        var clone = root.cloneNode(true);
+        var rm = clone.querySelectorAll('.article-meta, .kh-entry-meta, .article-footer-meta, .reader-actions, .auto-toc, script, style');
+        for (var i = 0; i < rm.length; i++) {
+          if (rm[i].parentNode) rm[i].parentNode.removeChild(rm[i]);
+        }
+        var blocks = clone.querySelectorAll('h1, h2, h3, h4, p, li, blockquote, pre, tr, .function-box-blue, .quote-box-grey, .notice-box-red, .callout');
+        var out = [];
+        var seen = [];
+        for (var j = 0; j < blocks.length; j++) {
+          var el = blocks[j];
+          if (el.querySelector && el.querySelector('p, li, h2, h3, h4')) continue;
+          var txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+          if (txt && (!seen.length || seen[seen.length - 1] !== txt)) {
+            out.push(txt);
+            seen.push(txt);
+          }
+        }
+        if (out.length) return out;
+        return (clone.textContent || '').split(/\r?\n/).map(function(s) { return s.trim(); }).filter(Boolean);
+      } catch (e) {
+        return String(html || '').split(/\r?\n/).map(function(s) { return s.trim(); }).filter(Boolean);
+      }
+    },
+    extractRawLines: function(html) {
+      return String(html || '').replace(/\r\n/g, '\n').split('\n');
+    },
+    diffLines: function(oldLines, newLines) {
+      var a = oldLines || [];
+      var b = newLines || [];
+      var n = a.length, m = b.length;
+      if (n * m > 220000) {
+        var p = 0;
+        while (p < n && p < m && a[p] === b[p]) p++;
+        var s = 0;
+        while (s < (n - p) && s < (m - p) && a[n - 1 - s] === b[m - 1 - s]) s++;
+        var resBig = [];
+        for (var i0 = Math.max(0, p - 2); i0 < p; i0++) resBig.push({ type: 'ctx', text: a[i0] });
+        for (var i1 = p; i1 < n - s; i1++) resBig.push({ type: 'del', text: a[i1] });
+        for (var i2 = p; i2 < m - s; i2++) resBig.push({ type: 'add', text: b[i2] });
+        for (var i3 = n - s; i3 < Math.min(n, n - s + 2); i3++) resBig.push({ type: 'ctx', text: a[i3] });
+        return resBig;
+      }
+      var dp = new Array(n + 1);
+      for (var i = 0; i <= n; i++) {
+        dp[i] = new Array(m + 1);
+        for (var j = 0; j <= m; j++) dp[i][j] = 0;
+      }
+      for (var i = n - 1; i >= 0; i--) {
+        for (var j = m - 1; j >= 0; j--) {
+          if (a[i] === b[j]) dp[i][j] = dp[i + 1][j + 1] + 1;
+          else dp[i][j] = dp[i + 1][j] >= dp[i][j + 1] ? dp[i + 1][j] : dp[i][j + 1];
+        }
+      }
+      var ops = [];
+      var x = 0, y = 0;
+      while (x < n && y < m) {
+        if (a[x] === b[y]) {
+          ops.push({ type: 'ctx', text: a[x] });
+          x++; y++;
+        } else if (dp[x + 1][y] >= dp[x][y + 1]) {
+          ops.push({ type: 'del', text: a[x] });
+          x++;
+        } else {
+          ops.push({ type: 'add', text: b[y] });
+          y++;
+        }
+      }
+      while (x < n) { ops.push({ type: 'del', text: a[x++] }); }
+      while (y < m) { ops.push({ type: 'add', text: b[y++] }); }
+      return ops;
+    },
+    encodeRepoPath: function(p) {
+      return String(p || '').split('/').map(encodeURIComponent).join('/');
+    },
+    fetchStaticCache: function(relPath) {
+      var url = ROOT + 'history-cache/' + relPath + '.json';
+      return fetch(url, { cache: 'no-cache' }).then(function(r) {
+        if (!r.ok) throw new Error('no static cache');
+        return r.json();
+      });
+    },
+    fetchGithubCommits: function(relPath) {
+      var self = this;
+      var sKey = self.cacheKey + 'commits_' + relPath;
+      try {
+        var cached = sessionStorage.getItem(sKey);
+        if (cached) return Promise.resolve(JSON.parse(cached));
+      } catch (e) {}
+      var api = 'https://api.github.com/repos/' + self.repoOwner + '/' + self.repoName + '/commits?path=' + encodeURIComponent(relPath) + '&per_page=15';
+      return fetch(api, { headers: { Accept: 'application/vnd.github+json' } }).then(function(r) {
+        if (!r.ok) {
+          var err = new Error('GitHub API HTTP ' + r.status);
+          err.status = r.status;
+          throw err;
+        }
+        return r.json();
+      }).then(function(list) {
+        var mapped = (list || []).map(function(c) {
+          return {
+            sha: c.sha,
+            date: c.commit && c.commit.committer ? c.commit.committer.date : (c.commit && c.commit.author ? c.commit.author.date : ''),
+            message: c.commit ? String(c.commit.message || '').split('\n')[0] : ''
+          };
+        });
+        try { sessionStorage.setItem(sKey, JSON.stringify(mapped)); } catch (e) {}
+        return mapped;
+      });
+    },
+    fetchGithubFileAtSha: function(relPath, sha) {
+      var self = this;
+      if (self.snapshots[sha] !== undefined) return Promise.resolve(self.snapshots[sha]);
+      var sKey = self.cacheKey + 'snap_' + sha + '_' + relPath;
+      try {
+        var cached = sessionStorage.getItem(sKey);
+        if (cached !== null) {
+          self.snapshots[sha] = cached;
+          return Promise.resolve(cached);
+        }
+      } catch (e) {}
+      var url = 'https://api.github.com/repos/' + self.repoOwner + '/' + self.repoName + '/contents/' + self.encodeRepoPath(relPath) + '?ref=' + encodeURIComponent(sha);
+      return fetch(url, { headers: { Accept: 'application/vnd.github.raw+json' } }).then(function(r) {
+        if (!r.ok) {
+          var err = new Error('GitHub Snapshot HTTP ' + r.status);
+          err.status = r.status;
+          throw err;
+        }
+        return r.text();
+      }).then(function(txt) {
+        self.snapshots[sha] = txt;
+        try { sessionStorage.setItem(sKey, txt); } catch (e) {}
+        return txt;
+      });
+    },
+    ensureLastModifiedInMeta: function(latestIso) {
+      if (!latestIso) return;
+      var meta = $q('.article-meta') || $q('.kh-entry-meta');
+      if (!meta || $q('[data-last-modified]', meta)) return;
+      var items = $qa('.article-meta-item, .kh-entry-meta-item', meta);
+      for (var i = 0; i < items.length; i++) {
+        var lbl = $q('.article-meta-label, .kh-entry-meta-label', items[i]);
+        if (lbl && /最后改动|Last\s*Modified/i.test(lbl.textContent || '')) return;
+      }
+      var isKh = meta.classList.contains('kh-entry-meta');
+      var isEn = location.pathname.indexOf('/en/') > -1;
+      var item = E('div');
+      item.className = isKh ? 'kh-entry-meta-item' : 'article-meta-item';
+      item.innerHTML =
+        '<span class="' + (isKh ? 'kh-entry-meta-label' : 'article-meta-label') + '">' + (isEn ? 'Last Modified: ' : '最后改动：') + '</span>' +
+        '<span class="' + (isKh ? 'kh-entry-meta-value' : 'article-meta-value') + '" data-last-modified="dynamic">' + this.formatDate(latestIso) + '</span>';
+      meta.appendChild(item);
+    },
+    hydrateMeta: function() {
+      var self = this;
+      var meta = $q('.article-meta') || $q('.kh-entry-meta');
+      if (!meta || $q('[data-last-modified]', meta)) return;
+      var items = $qa('.article-meta-item, .kh-entry-meta-item', meta);
+      for (var i = 0; i < items.length; i++) {
+        var lbl = $q('.article-meta-label, .kh-entry-meta-label', items[i]);
+        if (lbl && /最后改动|Last\s*Modified/i.test(lbl.textContent || '')) return;
+      }
+      var relPath = self.repoPath();
+      fetch(ROOT + 'history-cache/meta.json', { cache: 'no-cache' })
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(idx) {
+          if (idx && idx[relPath]) self.ensureLastModifiedInMeta(idx[relPath]);
+        })
+        .catch(function() {});
+    },
+    open: function() {
+      var self = this;
+      if (self.activeModal && self.activeModal.parentNode) {
+        self.activeModal.parentNode.removeChild(self.activeModal);
+      }
+      var isEn = location.pathname.indexOf('/en/') > -1 || (document.documentElement && document.documentElement.lang === 'en');
+      var mask = E('div');
+      mask.className = 'sl-history-mask';
+      mask.innerHTML =
+        '<div class="sl-history-modal" role="dialog" aria-modal="true">' +
+          '<div class="sl-history-head">' +
+            '<span class="sl-history-title">' + (isEn ? 'Article Revision History' : '文章历史改动记录') + '</span>' +
+            '<button type="button" class="sl-history-close" aria-label="关闭">&times;</button>' +
+          '</div>' +
+          '<div class="sl-history-controls" id="sl-hist-ctrls" style="display:none">' +
+            '<label>' + (isEn ? 'New: ' : '新版：') + '<select class="sl-history-select" id="sl-hist-new"></select></label>' +
+            '<label>' + (isEn ? 'Base: ' : '旧版：') + '<select class="sl-history-select" id="sl-hist-old"></select></label>' +
+            '<button type="button" class="sl-history-mode-btn active" data-mode="text">' + (isEn ? 'Body Text' : '正文对比') + '</button>' +
+            '<button type="button" class="sl-history-mode-btn" data-mode="raw">' + (isEn ? 'HTML Source' : '源码对比') + '</button>' +
+          '</div>' +
+          '<div class="sl-history-body" id="sl-hist-body"><div class="sl-history-status">' + (isEn ? 'Loading revision history...' : '正在获取历史改动记录...') + '</div></div>' +
+        '</div>';
+      document.body.appendChild(mask);
+      self.activeModal = mask;
+      var close = function() {
+        if (mask.parentNode) mask.parentNode.removeChild(mask);
+        if (self.activeModal === mask) self.activeModal = null;
+      };
+      mask.querySelector('.sl-history-close').onclick = close;
+      mask.onclick = function(ev) { if (ev.target === mask) close(); };
+
+      var relPath = self.repoPath();
+      self.snapshots = {};
+      self.commits = [];
+
+      var onLoaded = function(commits, fromStatic) {
+        self.commits = commits || [];
+        if (!self.commits.length) {
+          $('sl-hist-body').innerHTML = '<div class="sl-history-status">' + (isEn ? 'No commit history found for this path.' : '未找到该文件路径的历史提交记录（可能是新建或刚迁移文件名）。') + '</div>';
+          return;
+        }
+        self.ensureLastModifiedInMeta(self.commits[0].date);
+        var ctrls = $('sl-hist-ctrls');
+        var newSel = $('sl-hist-new');
+        var oldSel = $('sl-hist-old');
+        ctrls.style.display = 'flex';
+        newSel.innerHTML = '';
+        oldSel.innerHTML = '';
+        for (var i = 0; i < self.commits.length; i++) {
+          var c = self.commits[i];
+          var lbl = self.formatDate(c.date) + ' · ' + (c.message || c.sha.slice(0, 7));
+          var o1 = E('option'); o1.value = String(i); o1.textContent = lbl;
+          var o2 = E('option'); o2.value = String(i); o2.textContent = lbl;
+          newSel.appendChild(o1);
+          oldSel.appendChild(o2);
+        }
+        var oInit = E('option');
+        oInit.value = 'EMPTY';
+        oInit.textContent = isEn ? '(Before initial commit)' : '（初始创建前）';
+        oldSel.appendChild(oInit);
+
+        newSel.value = '0';
+        oldSel.value = self.commits.length > 1 ? '1' : 'EMPTY';
+
+        var renderDiff = function() {
+          var ni = parseInt(newSel.value, 10);
+          var oi = oldSel.value === 'EMPTY' ? -1 : parseInt(oldSel.value, 10);
+          var cNew = self.commits[ni];
+          var cOld = oi >= 0 ? self.commits[oi] : null;
+          var bodyEl = $('sl-hist-body');
+          bodyEl.innerHTML = '<div class="sl-history-status">' + (isEn ? 'Comparing snapshots...' : '正在比对版本内容...') + '</div>';
+
+          var pNew = fromStatic ? Promise.resolve(cNew.html || '') : self.fetchGithubFileAtSha(relPath, cNew.sha);
+          var pOld = cOld ? (fromStatic ? Promise.resolve(cOld.html || '') : self.fetchGithubFileAtSha(relPath, cOld.sha)) : Promise.resolve('');
+
+          Promise.all([pOld, pNew]).then(function(pair) {
+            var oldLines = self.mode === 'raw' ? self.extractRawLines(pair[0]) : (cOld ? self.extractBodyLines(pair[0]) : []);
+            var newLines = self.mode === 'raw' ? self.extractRawLines(pair[1]) : self.extractBodyLines(pair[1]);
+            var ops = self.diffLines(oldLines, newLines);
+            var adds = 0, dels = 0;
+            for (var k = 0; k < ops.length; k++) {
+              if (ops[k].type === 'add') adds++;
+              else if (ops[k].type === 'del') dels++;
+            }
+            var html = '<div class="sl-history-summary">' +
+              '<span>' + (isEn ? 'Commit: ' : '提交说明：') + (cNew.message || cNew.sha.slice(0, 7)) + '</span>' +
+              '<span class="sl-diff-stat-add">+' + adds + (isEn ? ' added' : ' 新增') + '</span>' +
+              '<span class="sl-diff-stat-del">-' + dels + (isEn ? ' removed' : ' 减少') + '</span>' +
+              '</div>';
+            if (!adds && !dels) {
+              html += '<div class="sl-history-status">' + (isEn ? 'No changes in this view (try HTML Source mode if metadata changed).' : '当前视图下无文本增删（若仅调整了排版标签或元数据，可切换「源码对比」查看）。') + '</div>';
+            } else {
+              html += '<div class="sl-diff-list">';
+              for (var q = 0; q < ops.length; q++) {
+                var op = ops[q];
+                if (op.type === 'ctx') {
+                  var prevChanged = q > 0 && ops[q - 1].type !== 'ctx';
+                  var nextChanged = q + 1 < ops.length && ops[q + 1].type !== 'ctx';
+                  if (!prevChanged && !nextChanged) continue;
+                }
+                var cls = op.type === 'add' ? 'sl-diff-add' : (op.type === 'del' ? 'sl-diff-del' : 'sl-diff-ctx');
+                var sign = op.type === 'add' ? '+' : (op.type === 'del' ? '-' : ' ');
+                var esc = String(op.text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                html += '<div class="sl-diff-line ' + cls + '"><span class="sl-diff-sign">' + sign + '</span><span>' + esc + '</span></div>';
+              }
+              html += '</div>';
+            }
+            bodyEl.innerHTML = html;
+          }).catch(function(err) {
+            bodyEl.innerHTML = '<div class="sl-history-status">' + (isEn ? 'Failed to load snapshot: ' : '加载历史快照失败：') + (err && err.message ? err.message : err) + '</div>';
+          });
+        };
+
+        newSel.onchange = renderDiff;
+        oldSel.onchange = renderDiff;
+        var mBtns = ctrls.querySelectorAll('.sl-history-mode-btn');
+        for (var b = 0; b < mBtns.length; b++) {
+          mBtns[b].onclick = function() {
+            for (var x = 0; x < mBtns.length; x++) mBtns[x].classList.remove('active');
+            this.classList.add('active');
+            self.mode = this.getAttribute('data-mode') || 'text';
+            renderDiff();
+          };
+        }
+        renderDiff();
+      };
+
+      self.fetchStaticCache(relPath).then(function(data) {
+        onLoaded(data && data.commits ? data.commits : [], true);
+      }).catch(function() {
+        self.fetchGithubCommits(relPath).then(function(commits) {
+          onLoaded(commits, false);
+        }).catch(function(err) {
+          var status = err && err.status;
+          var msg = isEn
+            ? 'Unable to fetch commit history.'
+            : '无法获取历史改动。';
+          if (status === 403) {
+            msg = isEn
+              ? 'GitHub API rate limit reached (60 req/hr for anonymous visitors). Please try again later.'
+              : '已达到 GitHub 匿名访问限流（每小时 60 次），请稍后再试。';
+          } else if (status === 404) {
+            msg = isEn
+              ? 'History unavailable (repository may be private or path has no commits yet).'
+              : '暂无法从 GitHub API 读取历史（仓库可能已转为私密或尚未生成静态历史缓存）。';
+          }
+          $('sl-hist-body').innerHTML = '<div class="sl-history-status">' + msg + '</div>';
+        });
+      });
+    }
+  };
+
   /* ========== START ========== */
   var _started = false;
   function start() {
@@ -2266,8 +2679,9 @@
     try { ReaderActions.init(); } catch(e) { console.warn('[SL] ReaderActions error:', e.message); }
     try { NavTrail.init(); NavTrail.render(); } catch(e) { console.warn('[SL] NavTrail error:', e.message); }
     try { KhSide.init(); } catch(e) { console.warn('[SL] KhSide error:', e.message); }
-    /* 对外暴露：页面脚本可用 SLPop.toast / SLPop.card / SLNav */
-    try { window.SLPop = SlPop; window.SLNav = NavTrail; window.SLKhSide = KhSide; } catch(e) {}
+      /* 对外暴露：页面脚本可用 SLPop.toast / SLPop.card / SLNav */
+      try { window.SLPop = SlPop; window.SLNav = NavTrail; window.SLKhSide = KhSide; } catch(e) {}
+      try { HistoryViewer.hydrateMeta(); } catch(e) {}
     try { NewsSorter.init(); } catch(e) { console.warn('[SL] NewsSorter error:', e.message); }
     try { ReadingProgress.init(); } catch(e) { console.warn('[SL] ReadingProgress error:', e.message); }
     try { SearchHighlight.init(); } catch(e) { console.warn('[SL] SearchHighlight error:', e.message); }

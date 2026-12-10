@@ -480,6 +480,7 @@ details details {
   <div class="reader-actions-buttons">
     <button type="button" class="reader-action-btn" data-reader-action="link">复制链接</button>
     <button type="button" class="reader-action-btn" data-reader-action="citation">复制引用条目</button>
+    <button type="button" class="reader-action-btn" data-reader-action="history">查看历史改动</button>
   </div>
 </div>
 ```
@@ -492,6 +493,7 @@ details details {
 - 「复制引用条目」格式固定为 `作者：《标题》，牧羊人图书馆，URL（发布日期：YYYY年M月D日）。`。标题依次取 `.page-title-main`、`.kh-entry-title`、清理后的 `document.title`；作者从元数据的「作者：」字段取值，缺失时回退为「薛柯道」；发布日期优先从元数据的「发布日期：」取值，缺失时回退至「创建日期：」或「最后更新：」，并归一化为 `YYYY年M月D日`（缺失元数据时回退至当日日期）。英文页面输出 `Author, "Title", Shepherd's Library, URL (Published: Date).`。
 - 剪贴板优先使用 `navigator.clipboard.writeText`；权限拒绝或 Promise 失败时必须继续回退到临时 textarea + `document.execCommand('copy')`，不得静默中止。成功与失败都要在按钮文字上反馈，失败时另发警告级轻提示。
 - 唯一样式实现位于 `css/style.css`。按钮为直角、主题令牌配色，窄屏允许换行并平均分配宽度；页面与生成器不得内联 `.reader-actions*` 样式。
+- 「查看历史改动」（`.sl-history-modal` / `.sl-diff-add` / `.sl-diff-del`）：点击后由 `HistoryViewer` 优先读取构建期静态历史缓存 `history-cache/{relPath}.json`（支持私有仓库与自定义域名），回退至 GitHub Commits API（匿名 60 次/小时限流），支持「正文对比」与「源码对比」，新增内容绿色标注、删减内容红色标注。
 
 ---
 
@@ -586,9 +588,14 @@ details details {
 
 ### 主页新闻区整体结构
 
-新闻区为"左侧 1 个最新海报新闻 + 右侧 6 个按时间排序的文字新闻"布局：
+新闻区上方先展示 1 条「最新文章」横幅（`.news-latest-article-banner`，含最新非隐藏文章或知识词条的标题与发布日期），其下为"左侧 1 个最新海报新闻 + 右侧 6 个按时间排序的文字新闻"布局：
 
 ```html
+<a href="{文章或词条链接}" target="_blank" rel="noopener noreferrer" class="news-latest-article-banner" id="news-latest-article" data-publish-date="YYYY/MM/DD/HH/mm">
+  <span class="news-latest-badge">最新文章</span>
+  <span class="news-latest-title">{标题}</span>
+  <span class="news-latest-date">{YYYY年M月D日 HH:mm}</span>
+</a>
 <div class="news-featured">
   <!-- 左侧：最新海报新闻（始终保持 1 个） -->
   <div class="news-featured-poster">
@@ -1738,3 +1745,8 @@ function greet() {
 | 三级 | `.section-title-text-sub-sub` | 16.5 ~ 18px | 左 3px 灰色竖线 |
 | 四级 | `.subsection-header` | 15.5 ~ 16.5px | 字距 2.4px + `::after` 横贯细线 |
 | 五级 | `.sub-subsection-header` | 15px | 弱色无竖线 |
+
+### 9.8 标题自动数字序号（`.sl-heading-num`，alpha-028）
+
+- 由 `js/library-dynamic.js` 的 `TOC.init()` 在目录扫描阶段统一为 `h2`、`h3` 自动前置 `.sl-heading-num` 序号（H2 为 `1.`、`2.`、`3.`，H3 为 `1.1`、`1.2`、`2.1`），并同步写入目录链接文本，便于肉眼快速区分主标题与子标题层级。
+- 若标题文本已以数字或中文序号（如 `1.`、`1.1`、`一、`）开头则自动跳过，避免重复编号；新闻海报标题（`.news-featured-title`）、侧栏与弹窗内标题不参与编号。

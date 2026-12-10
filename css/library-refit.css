@@ -1060,6 +1060,17 @@ html[data-sl-indent="on"] .section-content > p:first-child::first-letter {
   text-indent: 0 !important;
 }
 .content-main .news-featured-info p { margin-bottom: 0; }
+.news-latest-article-banner {
+  background-color: var(--color-bg-subtle) !important;
+  border-color: var(--color-border) !important;
+  border-left: 4px solid var(--color-accent) !important;
+  text-indent: 0 !important;
+  text-align: left !important;
+}
+.news-latest-badge {
+  background-color: var(--color-accent) !important;
+  color: var(--color-bg) !important;
+}
 
 /* 弹窗内的文字保持自身排版，不吃正文的两端对齐与首行缩进 */
 .content-main .sl-pop p,

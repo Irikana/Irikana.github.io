@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>牧羊人图书馆 - 2026年12月10日 更新日志</title>
+<meta name="description" content="牧羊人图书馆 - 存放所有知识之地">
+<meta name="keywords" content="图书馆,知识,学习,牧羊人">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/library-refit.css">
+<script>(function(){var d={};try{d=JSON.parse(localStorage.getItem('sl_site-pref')||'{}')||{}}catch(e){}var h=document.documentElement;function s(k,v){h.setAttribute('data-sl-'+k,d[k]||v)}s('palette','classic');s('type','songti');s('size','normal');s('measure','normal');h.setAttribute('data-sl-indent',d.indent===false?'off':'on');var m='system';try{m=JSON.parse(localStorage.getItem('sl_theme')||'"system"')}catch(e){}var k=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;h.setAttribute('data-sl-variant',(m==='dark'||(m==='system'&&k))?'dark':'light')})();</script>
+</head>
+<body>
+<header class="main-container logo-align">
+  <div class="logo-header-row"><img src="../image/logo.png" class="logo-border logo-container logo-img-custom" alt="牧羊人图书馆 Logo"><img src="../image/logo_text.png" class="logo-size logo-size-custom" alt="牧羊人图书馆"></div>
+  <div class="slogan-container">
+    <hr class="slogan-line slogan-line-left">
+    <span class="slogan-text">存放所有知识之地</span>
+    <hr class="slogan-line slogan-line-right">
+  </div>
+  <div class="section-padding page-title-main">2026年12月10日 更新日志</div>
+</header>
+
+<main class="content-row content-bg-white">
+  <div class="content-width-limiter">
+    <div class="content-main">
+      <div class="quote-box-grey">
+        <div class="left-align">2026-12-10 · 主页最新文章横幅 · 全站 HTML 小驼峰命名规范化 · 标题自动数字序号 · 文章历史改动红绿对比 · alpha-028</div>
+      </div>
+
+      <section class="notice-header page-header-section">
+        <h2 id="section-1" class="section-title-text-main">一、主馆变更</h2>
+        <div class="section-content left-align">
+          <p><strong>1. 主页新闻板块上方新增「最新文章」横幅（<code>index.html</code>、<code>en/index.html</code>、<code>css/style.css</code>、<code>css/library-refit.css</code>）</strong></p>
+          <p>- 在中英文主页新闻区的海报新闻与文字新闻列表上方新增 <code>#news-latest-article</code>（<code>.news-latest-article-banner</code>）横幅，展示最新 1 篇非隐藏文章或知识词条的标题、发布时间与页面链接，隐藏文章不计入。</p>
+          <p><strong>2. 不规范 HTML 文件名小驼峰规范化（全站文章与索引同步）</strong></p>
+          <p>- 将含空格、撇号、点号及首字母大写等不规范命名的 21 篇站内 HTML 文件统一重命名为小驼峰（<code>camelCase</code>），同步更新 <code>index.html</code>、<code>en/index.html</code>、<code>news.html</code>、<code>navigator.html</code>、<code>library/library.html</code>、<code>en/library/library.html</code>、<code>library/article-registry.html</code> 及 <code>js/library-dynamic.js</code> 搜索数据。</p>
+          <p><strong>3. 全站标题自动数字序号前缀（<code>js/library-dynamic.js</code>、<code>css/style.css</code>）</strong></p>
+          <p>- <code>TOC.init()</code> 在扫描 <code>h2</code>、<code>h3</code> 绑定目录的同时自动前置 <code>.sl-heading-num</code> 序号（H2 为 <code>1.</code>、<code>2.</code>，H3 为 <code>1.1</code>、<code>1.2</code>），已有手动序号的标题自动跳过；新闻海报标题、侧栏与弹窗内标题不参与编号。</p>
+          <p><strong>4. 文章历史改动查看与红绿对比（<code>js/library-dynamic.js</code>、<code>.github/scripts/gen-history-cache.js</code>、<code>.github/workflows/jekyll-gh-pages.yml</code>）</strong></p>
+          <p>- 读者操作区新增「查看历史改动」按钮（<code>HistoryViewer</code>），支持正文文本与 HTML 源码双模式 LCS 对比，新增内容以绿色标注、删减内容以红色标注。</p>
+          <p>- 构建期新增 <code>gen-history-cache.js</code> 在 GitHub Actions 部署阶段提取历史提交快照生成 <code>history-cache/</code> 静态缓存；浏览器优先读取静态缓存，未命中时回退至 GitHub Commits API，同时兼容公开仓库与未来私有仓库自定义域名部署场景；旧页面缺少「最后改动」字段时亦可从静态缓存自动补全展示。</p>
+          <p><strong>5. 全局版本号递增</strong></p>
+          <p>- <code>js/library-dynamic.js</code> 中的 <code>var Ver</code> 升级至 <code>alpha-028</code>，通过 <code>node --check</code> 语法校验。</p>
+        </div>
+      </section>
+
+      <section class="notice-header page-header-section">
+        <h2 id="section-2" class="section-title-text-main">二、知识馆变更</h2>
+        <div class="section-content left-align">
+          <p><strong>1. 知识词条全面接入最新文章、标题序号与历史改动</strong></p>
+          <p>- 知识词条发布计入主页「最新文章」横幅；词条页自动继承 <code>h2</code>/<code>h3</code> 数字序号前缀及读者操作区「查看历史改动」对比能力。</p>
+        </div>
+      </section>
+
+      <section class="notice-header page-header-section">
+        <h2 id="section-3" class="section-title-text-main">三、规范变更</h2>
+        <div class="section-content left-align">
+          <p><strong>1. 视觉组件标准与网站规范四处同步</strong></p>
+          <p>- 同步更新 <code>.trae/rules/visual-components.md</code>、<code>library/visual-components.html</code>、<code>.zcode/skills/sl-visual-components/SKILL.md</code> 与 <code>.reasonix/skills/sl-visual-components/SKILL.md</code>（第 3.6c 节历史改动、第 4 节最新文章横幅、第 9.8 节自动标题序号）；同步 <code>project_rules.md</code> 与两套 <code>sl-website-rules</code> 的小驼峰命名规范与 <code>alpha-028</code> 版本号。</p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="footer-row footer-row-alt footer-gradient">
+  <div class="nav-center">
+    <div class="padding-10 copyright-color copyright-text">&copy; 2026 薛柯道 KeDao Xue 牧羊人图书馆 Shepherd's Library<br>保留所有权利 未经许可，不得擅自转载、修改或用于商业用途<br></div>
+  </div>
+</footer>
+
+<div class="mobile-nav">
+  <div class="mobile-nav-title">便携式导航仪</div>
+  <div class="mobile-nav-links">
+    <a href="../index.html" class="mobile-nav-link">图书馆主页</a>
+    <a href="../library/intro.html" class="mobile-nav-link">图书馆入门</a>
+    <a href="../library/rule.html" class="mobile-nav-link">图书馆规则</a>
+    <a href="../library/feature.html" class="mobile-nav-link">图书馆功能</a>
+    <a href="../navigator.html" target="_blank" class="mobile-nav-link">导航枢纽</a>
+  </div>
+</div>
+
+<div class="quick-nav">
+  <div class="quick-nav-title">便携式导航仪</div>
+  <div class="quick-nav-hint">光标移到此处展开</div>
+  <div class="quick-nav-content">
+    <a href="../index.html" class="quick-nav-item">图书馆主页</a>
+    <a href="../library/intro.html" class="quick-nav-item">图书馆入门</a>
+    <a href="../library/rule.html" class="quick-nav-item">图书馆规则</a>
+    <a href="../library/feature.html" class="quick-nav-item">图书馆功能</a>
+  </div>
+</div>
+
+<button title="回到顶部" aria-label="回到顶部" class="float-button back-to-top">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<button title="导航枢纽" aria-label="导航枢纽" class="float-button nav-hub">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+</button>
+
+<script src="../js/library-dynamic.js"></script>
+</body>
+</html>

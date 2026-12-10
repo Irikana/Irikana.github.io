@@ -44,7 +44,7 @@
             <div class="function-box-blue">
               <p>本文档定义了项目中所有 UI 组件的标准样式。开发新页面或修改现有页面时，应直接复制对应组件的样式代码，以确保全站视觉一致性。</p>
               <p>每个组件下方展示「实际渲染效果」和「对应代码」，方便直观对比参考。</p>
-              <p>本页最后同步：alpha-027（与 .trae/rules/visual-components.md 及 style.css / library-refit.css / library-dynamic.js 实际实现对齐）。</p>
+              <p>本页最后同步：alpha-028（与 .trae/rules/visual-components.md 及 style.css / library-refit.css / library-dynamic.js 实际实现对齐）。</p>
             </div>
           </div>
         </section>
@@ -361,6 +361,7 @@
                   <div class="reader-actions-buttons">
                     <button type="button" class="reader-action-btn" data-reader-action="link">复制链接</button>
                     <button type="button" class="reader-action-btn" data-reader-action="citation">复制引用条目</button>
+                    <button type="button" class="reader-action-btn" data-reader-action="history">查看历史改动</button>
                   </div>
                 </div>
 
@@ -370,6 +371,7 @@
   &lt;div class="reader-actions-buttons"&gt;
     &lt;button type="button" class="reader-action-btn" data-reader-action="link"&gt;复制链接&lt;/button&gt;
     &lt;button type="button" class="reader-action-btn" data-reader-action="citation"&gt;复制引用条目&lt;/button&gt;
+    &lt;button type="button" class="reader-action-btn" data-reader-action="history"&gt;查看历史改动&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
@@ -378,6 +380,7 @@
                   <li>链接会移除 query 与 hash；引用条目格式为「作者：《标题》，牧羊人图书馆，URL（发布日期：YYYY年M月D日）。」；发布日期从文章元数据的「发布日期：」取值（缺失时回退至「创建日期：」或「最后更新：」，缺失元数据时回退至当日日期）。</li>
                   <li>剪贴板权限失败时继续走 textarea 回退；成功与失败都在按钮上反馈，失败另发警告级轻提示。</li>
                   <li>样式唯一实现位于 <code>css/style.css</code>，直角、主题令牌配色、窄屏可换行；页面与生成器不得内联副本。</li>
+                  <li>「查看历史改动」（<code>.sl-history-modal</code> / <code>.sl-diff-add</code> / <code>.sl-diff-del</code>）优先读取构建期静态历史缓存 <code>history-cache/{relPath}.json</code>（兼容私有仓库与自定义域名），回退 GitHub Commits API，支持正文与源码对比，绿增红删标注。</li>
                 </ul>
               </div>
             </div>
@@ -449,6 +452,21 @@
             <h2 id="section-4" class="section-title-text-main">4. 新闻卡片</h2>
             <div class="content-bg-lightgrey">
               <div>
+
+                <h3 id="section-4-0" class="subsection-header">最新文章横幅 — .news-latest-article-banner</h3>
+                <p>位于主页新闻板块 <code>.news-featured</code> 上方，展示最新 1 篇非隐藏文章或知识词条（英文主页显示英文标题与 Latest Article 徽标）。</p>
+                <p style="font-weight:600;margin-bottom:8px;">实际效果：</p>
+                <a href="#" class="news-latest-article-banner" style="margin-bottom:16px;">
+                  <span class="news-latest-badge">最新文章</span>
+                  <span class="news-latest-title">示例最新文章标题</span>
+                  <span class="news-latest-date">2026年12月10日 18:10</span>
+                </a>
+                <p style="font-weight:600;margin-top:16px;margin-bottom:8px;">HTML 代码：</p>
+                <pre style="background:#f5f5f5;padding:16px;border-radius:0;overflow-x:auto;font-size:13px;line-height:1.6;color:#333;border:1px solid #e0e0e0;"><code>&lt;a href="{文章或词条链接}" target="_blank" rel="noopener noreferrer" class="news-latest-article-banner" id="news-latest-article" data-publish-date="YYYY/MM/DD/HH/mm"&gt;
+  &lt;span class="news-latest-badge"&gt;最新文章&lt;/span&gt;
+  &lt;span class="news-latest-title"&gt;{标题}&lt;/span&gt;
+  &lt;span class="news-latest-date"&gt;{YYYY年M月D日 HH:mm}&lt;/span&gt;
+&lt;/a&gt;</code></pre>
 
                 <h3 id="section-4-1" class="subsection-header">类型一：文字新闻（无海报）</h3>
                 <p>类名：<code>.news-card-text-only</code>，用于没有海报图片的文字类新闻。

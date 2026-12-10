@@ -15,3 +15,6 @@ desktop.ini
 # 临时文件
 *.tmp
 *.temp
+
+# 构建期生成的历史改动缓存（由 GitHub Actions 产出，不入库）
+history-cache/
