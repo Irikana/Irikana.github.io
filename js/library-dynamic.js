@@ -73,6 +73,7 @@
   /* ========== 1. SEARCH ========== */
   var Search = {
     data: [
+      {t:'图书馆更新计划',u:toAbs(ROOT+'library/misc/Update Plan of The Library.html'),k:'图书馆更新计划 Update Plan of The Library 信息文章 提示词'},
       {t:'在Irikana中融合沙盒与开放世界的尝试',u:toAbs(ROOT+'library/paper/Exploring the Blend of Sandbox and Open-World Design in Irikana.html'),k:'在Irikana中融合沙盒与开放世界的尝试 Exploring the Blend of Sandbox and Open-World Design in Irikana 信息文章 新闻 新闻'},
       {t:'大失败',u:toAbs(ROOT+'library/paper/The Big Failure.html'),k:'大失败 The Big Failure 信息文章 新闻 新闻'},
       {t:'庞然大物',u:toAbs(ROOT+'library/paper/A Huge Stuff.html'),k:'庞然大物 A Huge Stuff 信息文章 新闻 新闻'},
