@@ -1187,13 +1187,22 @@ html[data-sl-indent="on"] .section-content > p:first-child::first-letter {
 .content-main h5, .kh-main h5 { font-size: clamp(15px, 1.5vw, 16px) !important; font-family: var(--sl-font-head); color: var(--color-text-secondary); }
 .content-main h6, .kh-main h6 { font-size: clamp(14px, 1.4vw, 15px) !important; font-family: var(--sl-font-head); color: var(--color-text-light); letter-spacing: 0.5px; }
 
-/* 独立公式不吃正文两端对齐与首行缩进 */
-.content-main p:has(> .sl-math-block),
-.left-align p:has(> .sl-math-block),
+/* 独立公式不吃正文两端对齐、首行缩进与首字下沉 */
+.content-main p:has(> .sl-math-block:only-child),
+.left-align p:has(> .sl-math-block:only-child),
 .sl-math-block {
   text-align: center !important;
   text-align-last: center !important;
   text-indent: 0 !important;
+  letter-spacing: normal !important;
+}
+.content-main p:has(> .sl-math-block)::first-letter,
+.left-align p:has(> .sl-math-block)::first-letter {
+  initial-letter: normal !important;
+  -webkit-initial-letter: normal !important;
+  font-weight: inherit !important;
+  color: inherit !important;
+  margin-right: 0 !important;
 }
 
 /* 章节容器节奏 */

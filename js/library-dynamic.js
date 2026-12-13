@@ -473,7 +473,7 @@
     },
     init: function() {
       if (location.pathname.indexOf('/knowledge-hall/index.html') > -1) return;
-      var main = $q('.kh-main') || $q('#main-content') || $q('main') || $q('.content-main');
+      var main = $q('.kh-main') || $q('.sl-md-article') || $q('#main-content') || $q('main') || $q('.content-main');
       if (!main) return;
       var rawHs = main.querySelectorAll('h1, h2, h3, h4, h5, h6');
       var hs = [];
@@ -773,8 +773,25 @@
       var wrap = E('div');
       wrap.className = 'bookmark-btn-wrapper';
       wrap.appendChild(btn);
-      /* 优先锚定页头主标题，避免正文中的 <h1> 被误识别为新文章并把收藏按钮插进正文 */
-      var h1 = $q('.page-title-main') || $q('.kh-entry-title') || $q('header h1') || $q('.works-hero h1') || $q('h1');
+      /* 优先锚定页头主标题，避免正文(.sl-md-article / .left-align / .kh-content)内的 <h1> 被误识别为新文章 */
+      var h1 = $q('.page-title-main') || $q('.kh-entry-title') || $q('header h1') || $q('.works-hero h1');
+      if (!h1) {
+        var allH1 = $qa('h1');
+        for (var j = 0; j < allH1.length; j++) {
+          var cand = allH1[j];
+          var insideMd = false;
+          var pr = cand.parentNode;
+          while (pr && pr.nodeType === 1) {
+            if (pr.classList && (
+              pr.classList.contains('sl-md-article') ||
+              pr.classList.contains('left-align') ||
+              pr.classList.contains('kh-content')
+            )) { insideMd = true; break; }
+            pr = pr.parentNode;
+          }
+          if (!insideMd) { h1 = cand; break; }
+        }
+      }
       if (h1 && h1.parentNode) h1.parentNode.insertBefore(wrap, h1.nextSibling);
       else document.body.appendChild(wrap);
     },
@@ -942,7 +959,7 @@
   };
 
   /* ========== 8. VERSION ========== */
-  var Ver = { v: 'alpha-029',
+  var Ver = { v: 'alpha-030',
     init: function() {
       var footer = $q('.copyright-color') || $q('footer .copyright-text') || $q('.copyright-text');
       if (!footer || $q('.sl-version')) return;
@@ -1061,6 +1078,7 @@
         '.kh-card{background-color:transparent!important;border:1px solid var(--color-border)!important;border-radius:0!important;}' +
         '.kh-footer{border-top:1px solid var(--color-border)!important;color:var(--color-text-light)!important;}' +
         '.kh-content h2{color:var(--color-text)!important;border-bottom:2px solid var(--color-accent)!important;}' +
+        '.kh-content .sl-md-article h2{border-bottom:1px solid var(--color-border)!important;}' +
         '.kh-content h3{color:var(--color-text-secondary)!important;}.kh-content p{color:var(--color-text-secondary)!important;}' +
         /* 海报新闻的文字不参与正文两端对齐，日期回到中轴 */
         '.news-featured-info .news-featured-date,.news-featured-info .news-featured-title{text-align:center!important;text-align-last:center!important;text-indent:0!important;}' +
@@ -1069,8 +1087,11 @@
         '.news-latest-title{flex:1 1 auto;min-width:0;font-size:15px;font-weight:600;color:var(--color-text);}' +
         '.news-latest-date{flex-shrink:0;font-size:12.5px;color:var(--color-text-light);}' +
         '.sl-heading-num{font-variant-numeric:tabular-nums;font-weight:700;color:var(--color-accent);margin-right:0.35em;}' +
-        '.sl-math-block{display:block;text-align:center!important;text-indent:0!important;margin:1em 0;overflow-x:auto;max-width:100%;}' +
-        'mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden;}' +
+        '.sl-math-block{display:block;text-align:center!important;text-align-last:center!important;text-indent:0!important;letter-spacing:normal!important;line-height:normal;margin:1em 0;overflow-x:auto;overflow-y:hidden;max-width:100%;}' +
+        'mjx-container{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;text-indent:0!important;letter-spacing:normal!important;line-height:normal;vertical-align:middle;}' +
+        'mjx-container[display="true"]{display:block!important;width:100%;text-align:center!important;text-indent:0!important;margin:0.9em 0!important;}' +
+        'mjx-container svg{display:inline;max-width:none!important;}' +
+        '.sl-md-article mjx-container *{text-indent:0!important;letter-spacing:normal!important;}' +
         '.auto-toc-level-1{padding-left:10px;font-weight:600;}.auto-toc-level-2{padding-left:16px;}.auto-toc-level-3{padding-left:24px;}.auto-toc-level-4{padding-left:32px;font-size:0.9em;}.auto-toc-level-5{padding-left:40px;font-size:0.87em;}.auto-toc-level-6{padding-left:48px;font-size:0.84em;}';
       document.head.appendChild(style);
     }

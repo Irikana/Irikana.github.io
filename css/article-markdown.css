@@ -1,0 +1,219 @@
+/* ==========================================================================
+ * 牧羊人图书馆 · 文章正文 Markdown 独立渲染域样式（.sl-md-article）
+ * 设计目标：将「文章 / 词条正文的 Markdown 排版渲染」与「图书馆全站外壳（顶栏 / 卡片 /
+ * 导航 / 目录 / 书签 / 列表）」彻底隔离；只读取 style.css 与 library-refit.css 提供的
+ * 主题色板令牌（--color-*）和字体变量（--sl-font-*），杜绝站点级缩进、对齐、首字下沉
+ * 或 SVG/链接伪元素规则干扰 LaTeX 矩阵公式与 Markdown 正文结构。
+ * ========================================================================== */
+
+.sl-md-article {
+  text-align: left;
+  color: var(--color-text);
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* ---------- 1. H1–H6 正文标题阶梯（独立于站点页面外壳标题） ---------- */
+.sl-md-article h1,
+.sl-md-article h2,
+.sl-md-article h3,
+.sl-md-article h4,
+.sl-md-article h5,
+.sl-md-article h6 {
+  font-family: var(--sl-font-head, inherit);
+  text-indent: 0 !important;
+  text-align: left !important;
+}
+
+.sl-md-article h1 {
+  font-size: clamp(23px, 3.2vw, 28px);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-accent);
+  border-bottom: 2px solid var(--color-accent);
+  padding-bottom: 6px;
+  margin: 1.6em 0 0.8em;
+  letter-spacing: 1px;
+}
+
+.sl-md-article h2 {
+  font-size: clamp(19.5px, 2.3vw, 22.5px);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 4px;
+  margin: 1.5em 0 0.7em;
+}
+
+.sl-md-article h3 {
+  font-size: clamp(17.5px, 1.9vw, 19.5px);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--color-text);
+  border-left: 3px solid var(--color-accent);
+  padding-left: 10px;
+  margin: 1.35em 0 0.6em;
+}
+
+.sl-md-article h4 {
+  font-size: clamp(16px, 1.65vw, 17.5px);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  border-left: 2px solid var(--color-border-dark);
+  padding-left: 8px;
+  margin: 1.2em 0 0.5em;
+}
+
+.sl-md-article h5 {
+  font-size: clamp(15px, 1.5vw, 16px);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  margin: 1.1em 0 0.45em;
+}
+
+.sl-md-article h6 {
+  font-size: clamp(14px, 1.4vw, 15px);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-text-light);
+  letter-spacing: 0.4px;
+  margin: 1em 0 0.4em;
+}
+
+/* ---------- 2. 数学公式绝对隔离域（防止网站缩进 / 两端对齐 / 首字下沉 / 字体间距干扰） ---------- */
+.sl-md-article .sl-math-block {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  text-align: center !important;
+  text-align-last: center !important;
+  text-indent: 0 !important;
+  letter-spacing: normal !important;
+  line-height: normal;
+  margin: 1em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sl-md-article .sl-math-inline {
+  display: inline;
+  text-indent: 0 !important;
+  letter-spacing: normal !important;
+  line-height: normal;
+}
+
+.sl-md-article p:has(> .sl-math-block:only-child) {
+  text-align: center !important;
+  text-align-last: center !important;
+  text-indent: 0 !important;
+}
+
+/* 彻底关闭数学段落上的出版化首字下沉（防止首个符号或容器被放大错位） */
+.sl-md-article p:has(> .sl-math-block)::first-letter,
+.sl-md-article p:has(> mjx-container[display="true"])::first-letter {
+  initial-letter: normal !important;
+  -webkit-initial-letter: normal !important;
+  font-weight: inherit !important;
+  color: inherit !important;
+  margin-right: 0 !important;
+}
+
+.sl-md-article mjx-container {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  vertical-align: middle;
+  line-height: normal;
+  text-indent: 0 !important;
+  letter-spacing: normal !important;
+}
+
+.sl-md-article mjx-container[display="true"] {
+  display: block !important;
+  width: 100%;
+  text-align: center !important;
+  text-indent: 0 !important;
+  margin: 0.9em 0 !important;
+  padding: 2px 0;
+}
+
+.sl-md-article mjx-container *,
+.sl-md-article .sl-math-block *,
+.sl-md-article .sl-math-inline * {
+  text-indent: 0 !important;
+  letter-spacing: normal !important;
+}
+
+.sl-md-article mjx-container svg {
+  display: inline;
+  max-width: none !important;
+}
+
+/* ---------- 3. 高亮 / 任务方框 / 脚注 / 代码 / 表格（全零圆角、全走主题令牌） ---------- */
+.sl-md-article mark {
+  background-color: rgba(241, 196, 15, 0.32);
+  color: var(--color-text);
+  padding: 0 3px;
+  border-radius: 0;
+}
+
+.sl-md-article ul.sl-task-list {
+  list-style: none;
+  padding-left: 0.4em;
+}
+
+.sl-md-article li.sl-task-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45em;
+}
+
+.sl-md-article .sl-task {
+  display: inline-block;
+  min-width: 1.5em;
+  text-align: center;
+  text-indent: 0;
+  font-family: var(--sl-font-code, monospace);
+  font-size: 0.88em;
+  color: var(--color-accent);
+  border: 1px solid var(--color-border-dark);
+  background-color: var(--color-bg-subtle);
+  padding: 0 2px;
+  border-radius: 0;
+}
+
+.sl-md-article .sl-task-done {
+  color: #1e7e4f;
+  border-color: #1e7e4f;
+}
+
+.sl-md-article .article-footnote-ref a::after,
+.sl-md-article .article-footnote-back::after {
+  content: none !important;
+  display: none !important;
+}
+
+.sl-md-article .sl-table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 16px 0;
+}
+
+.sl-md-article img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+
+.sl-md-article pre,
+.sl-md-article code {
+  border-radius: 0;
+}

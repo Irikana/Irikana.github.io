@@ -25,32 +25,32 @@
   <div class="content-width-limiter">
     <div class="content-main">
       <div class="quote-box-grey">
-        <div class="left-align">2026-12-13 · 修复正文公式/H1 抢占收藏按钮与矩阵渲染异常 · 扩展全站 H1–H6 标题体系与六级自动编号 · 数学公式与高亮/任务列表样式补齐 · alpha-029</div>
+        <div class="left-align">2026-12-13 · 文章 Markdown 渲染域与站点外壳正式分离（css/article-markdown.css + .sl-md-article）· 修复正文 H1 抢占收藏按钮与矩阵公式拆行 · 全站 H1–H6 与六级自动编号 · alpha-030</div>
       </div>
 
       <section class="notice-header page-header-section">
         <h2 id="section-1" class="section-title-text-main">一、主馆变更</h2>
         <div class="section-content left-align">
-          <p><strong>1. 修复收藏按钮挂载锚点被正文 <code>&lt;h1&gt;</code> 抢占（<code>js/library-dynamic.js</code>）</strong></p>
-          <p>- <code>BM.addBtn()</code> 锚点查找优先级调整为 <code>.page-title-main</code> -&gt; <code>.kh-entry-title</code> -&gt; <code>header h1</code> -&gt; <code>.works-hero h1</code> -&gt; <code>h1</code>，避免文章正文包含 <code>&lt;h1&gt;</code>（含历史公式误解析生成的标题）时被误识别为页头并在正文内插入收藏按钮。</p>
-          <p><strong>2. 全站标题体系扩展至 H1–H6 与六级自动编号（<code>css/style.css</code>、<code>css/library-refit.css</code>、<code>js/library-dynamic.js</code>）</strong></p>
-          <p>- <code>css/style.css</code> 补全 <code>.left-align</code>、<code>.content-main</code>、<code>.kh-content</code> 下 H1–H6 正文标题排版阶梯，以及目录 <code>.auto-toc-level-1</code> 至 <code>.auto-toc-level-6</code> 逐级缩进样式。</p>
-          <p>- <code>css/library-refit.css</code> 将正文与知识馆标题字号阶梯由 <code>h1..h4</code> 完整扩展至 <code>h1..h6</code>。</p>
-          <p>- <code>TOC.init()</code> 扫描范围扩展至 <code>h1</code>–<code>h6</code>（自动排除页头、海报新闻、图谱面板、侧栏、目录及弹窗内标题），按页面实际最低标题级别动态生成六级层级数字序号（<code>1.</code>、<code>1.1</code>、<code>1.1.1</code> 等）。</p>
-          <p>- <code>HistoryViewer.extractBodyLines</code> 同步纳入 <code>h5</code>、<code>h6</code> 并在比对前剥离 <code>.sl-heading-num</code> 自动序号。</p>
-          <p><strong>3. 数学公式容器、高亮与任务列表样式（<code>css/style.css</code>、<code>css/library-refit.css</code>、<code>js/library-dynamic.js</code>）</strong></p>
-          <p>- 新增 <code>.sl-math-block</code>（块级居中、强制清除正文首行缩进与两端对齐干扰、支持横向滚动防溢出）、<code>.sl-math-inline</code> 与 <code>mjx-container</code> 溢出保护样式，并同步补充至 <code>StyleEnforcer</code> 兜底样式段。</p>
-          <p>- 新增 <code>&lt;mark&gt;</code> 文本高亮样式与 <code>.sl-task</code> / <code>.sl-task-done</code> / <code>ul.sl-task-list</code> / <code>li.sl-task-item</code> 任务列表样式，全部遵循扁平零圆角（<code>border-radius: 0</code>）与六套主题令牌规范。</p>
-          <p><strong>4. 全局版本号递增</strong></p>
-          <p>- <code>js/library-dynamic.js</code> 中的 <code>var Ver</code> 升级至 <code>alpha-029</code>，通过 <code>node --check</code> 语法校验。</p>
+          <p><strong>1. 分离文章正文 Markdown 渲染域与站点外壳（<code>css/article-markdown.css</code>、<code>.sl-md-article</code>）</strong></p>
+          <p>- 新增独立样式表 <code>css/article-markdown.css</code> 专责承载 <code>.sl-md-article</code> 正文排版域（H1–H6 标题阶梯、数学公式容器、高亮、任务清单、表格与代码），与图书馆全站外壳（顶栏、卡片、导航、目录、书签）彻底隔离，只读取主题色板与字体令牌。</p>
+          <p>- <code>.sl-md-article</code> 与 <code>style.css</code> / <code>library-refit.css</code> 同步强化数学公式绝对隔离：清除公式所在段落的首行缩进、两端对齐、字母间距与首字下沉（<code>::first-letter</code>），设置 <code>mjx-container svg { max-width: none !important }</code>，禁止网站链接箭头伪元素（<code>::after</code>）作用于脚注链接，彻底消除宽矩阵被拆行或错位。</p>
+          <p><strong>2. 修复收藏按钮锚点与扫描边界（<code>js/library-dynamic.js</code>）</strong></p>
+          <p>- <code>BM.addBtn()</code> 锚点查找优先级调整为 <code>.page-title-main</code> -&gt; <code>.kh-entry-title</code> -&gt; <code>header h1</code> -&gt; <code>.works-hero h1</code> -&gt; 非正文域 <code>h1</code>，显式排除 <code>.sl-md-article</code>、<code>.left-align</code> 与 <code>.kh-content</code> 内部所有 <code>&lt;h1&gt;</code>，避免正文标题或公式误触发在正文中插入收藏按钮。</p>
+          <p><strong>3. 全站标题体系扩展至 H1–H6 与六级自动编号（<code>css/style.css</code>、<code>css/library-refit.css</code>、<code>js/library-dynamic.js</code>）</strong></p>
+          <p>- <code>css/style.css</code>、<code>css/library-refit.css</code> 与 <code>css/article-markdown.css</code> 完整覆盖 H1–H6 正文标题递减阶梯及目录 <code>.auto-toc-level-1</code> 至 <code>.auto-toc-level-6</code> 逐级缩进样式。</p>
+          <p>- <code>TOC.init()</code> 扫描范围扩展至 <code>h1</code>–<code>h6</code>（自动排除页头、海报新闻、图谱面板、侧栏、目录、弹窗及 <code>data-no-toc</code> 示例），按页面实际最高级标题动态生成六级层级数字序号（<code>1.</code>、<code>1.1</code>、<code>1.1.1</code> 等）；<code>HistoryViewer</code> 同步纳入 <code>h5</code>、<code>h6</code> 并在比对前剥离 <code>.sl-heading-num</code>。</p>
+          <p><strong>4. 数学公式容器、高亮与任务列表样式（<code>css/style.css</code>、<code>css/library-refit.css</code>、<code>js/library-dynamic.js</code>）</strong></p>
+          <p>- 新增 <code>.sl-math-block</code>、<code>.sl-math-inline</code>、<code>mjx-container</code> 溢出保护样式、<code>&lt;mark&gt;</code> 高亮与 <code>.sl-task</code> / <code>.sl-task-done</code> 任务方框样式，并全部同步至 <code>StyleEnforcer</code> 兜底段（兼顾存量历史页面）。</p>
+          <p><strong>5. 全局版本号递增</strong></p>
+          <p>- <code>js/library-dynamic.js</code> 中的 <code>var Ver</code> 推进至 <code>alpha-030</code>（同日含 <code>alpha-029</code> 扩展），通过 <code>node --check</code> 语法校验。</p>
         </div>
       </section>
 
       <section class="notice-header page-header-section">
         <h2 id="section-2" class="section-title-text-main">二、知识馆变更</h2>
         <div class="section-content left-align">
-          <p><strong>1. 知识词条全面接入 H1–H6 标题体系与公式排版保护</strong></p>
-          <p>- 知识词条页同步继承 H1–H6 完整字号阶梯、六级目录自动编号及 <code>.sl-math-block</code> / <code>mjx-container</code> 居中防溢出样式。</p>
+          <p><strong>1. 知识词条全面接入 .sl-md-article 渲染域与 H1–H6 标题/公式保护</strong></p>
+          <p>- 知识词条页将每节 Markdown 渲染内容单独包入 <code>.sl-md-article</code> 渲染域，接入 <code>css/article-markdown.css</code> 与 H1–H6 标题阶梯、六级目录自动编号及 <code>mjx-container</code> 防拆行/防溢出保护，与词条侧栏/图谱及章节分割线（<code>section &gt; h2</code>）清晰分离。</p>
           <p>- <code>BM.addBtn()</code> 明确优先挂载到 <code>.kh-entry-title</code>，确保词条正文使用 <code>&lt;h1&gt;</code> 或矩阵公式时不再在正文内部出现收藏按钮。</p>
         </div>
       </section>
@@ -59,7 +59,7 @@
         <h2 id="section-3" class="section-title-text-main">三、规范变更</h2>
         <div class="section-content left-align">
           <p><strong>1. 视觉组件标准与网站规范四处同步</strong></p>
-          <p>- 同步更新 <code>.trae/rules/visual-components.md</code>、<code>library/visual-components.html</code>、<code>.zcode/skills/sl-visual-components/SKILL.md</code> 与 <code>.reasonix/skills/sl-visual-components/SKILL.md</code>（补齐 H1–H6 标题与六级自动编号、<code>.sl-math-block</code> / <code>.sl-math-inline</code>、<code>&lt;mark&gt;</code> 高亮与 <code>.sl-task</code> 任务列表规范及展示示例）；同步 <code>project_rules.md</code> 与两套 <code>sl-website-rules</code> 至 <code>alpha-029</code>。</p>
+          <p>- 同步更新 <code>.trae/rules/visual-components.md</code>、<code>library/visual-components.html</code>、<code>.zcode/skills/sl-visual-components/SKILL.md</code> 与 <code>.reasonix/skills/sl-visual-components/SKILL.md</code>（纳入 <code>css/article-markdown.css</code> / <code>.sl-md-article</code> 正文渲染域分离、H1–H6 与六级自动编号、<code>.sl-math-block</code> / <code>mjx-container</code>、<code>&lt;mark&gt;</code> 高亮与 <code>.sl-task</code> 任务方框）；同步 <code>project_rules.md</code> 与两套 <code>sl-website-rules</code> 至 <code>alpha-030</code>。</p>
         </div>
       </section>
 

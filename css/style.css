@@ -4898,14 +4898,27 @@ html[data-sl-variant="light"] {
   text-indent: 0;
 }
 mjx-container {
+  display: inline-block;
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
+  text-indent: 0 !important;
+  letter-spacing: normal !important;
+  line-height: normal;
+  vertical-align: middle;
 }
 mjx-container[display="true"] {
+  display: block !important;
+  width: 100%;
+  text-align: center !important;
+  text-indent: 0 !important;
   margin: 0.9em 0 !important;
   padding: 2px 0;
+}
+mjx-container svg {
+  display: inline;
+  max-width: none !important;
 }
 .content-main mark, .left-align mark, .kh-content mark {
   background-color: rgba(241, 196, 15, 0.32);
