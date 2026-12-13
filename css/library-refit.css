@@ -1039,6 +1039,25 @@ html.kh-side-off .kh-side-tab { opacity: 1; pointer-events: auto; transform: tra
 html[data-sl-indent="on"] .content-main p,
 html[data-sl-indent="on"] .left-align p { text-indent: 2em; }
 html[data-sl-indent="on"] .content-main p:first-of-type { text-indent: 0; }
+/* 列表、引用块、表格与组件框内的段落关闭首行缩进 */
+html[data-sl-indent="on"] .content-main li p,
+html[data-sl-indent="on"] .left-align li p,
+html[data-sl-indent="on"] .content-main blockquote p,
+html[data-sl-indent="on"] .left-align blockquote p,
+html[data-sl-indent="on"] .content-main td p,
+html[data-sl-indent="on"] .left-align td p,
+html[data-sl-indent="on"] .content-main th p,
+html[data-sl-indent="on"] .left-align th p,
+html[data-sl-indent="on"] .content-main .callout p,
+html[data-sl-indent="on"] .left-align .callout p,
+html[data-sl-indent="on"] .content-main details p,
+html[data-sl-indent="on"] .left-align details p,
+html[data-sl-indent="on"] .content-main .function-box-blue p,
+html[data-sl-indent="on"] .left-align .function-box-blue p,
+html[data-sl-indent="on"] .content-main .quote-box-grey p,
+html[data-sl-indent="on"] .left-align .quote-box-grey p,
+html[data-sl-indent="on"] .content-main .notice-box-red p,
+html[data-sl-indent="on"] .left-align .notice-box-red p { text-indent: 0 !important; }
 
 /* 首段下沉首字（仅在启用缩进的衬线方案下生效，克制的出版感） */
 html[data-sl-indent="on"] .section-content > p:first-child::first-letter {

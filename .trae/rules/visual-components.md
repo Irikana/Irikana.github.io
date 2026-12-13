@@ -1746,11 +1746,11 @@ function greet() {
 | 四级 | `.subsection-header` | 15.5 ~ 16.5px | 字距 2.4px + `::after` 横贯细线 |
 | 五级 | `.sub-subsection-header` | 15px | 弱色无竖线 |
 
-### 9.8 标题自动数字序号与正文 H1–H6（`.sl-heading-num` / `.sl-md-article`，alpha-028 / alpha-029 / alpha-030 / alpha-031 扩展）
+### 9.8 标题自动数字序号与正文 H1–H6（`.sl-heading-num` / `.sl-md-article`，alpha-028 / alpha-029 / alpha-030 / alpha-031 / alpha-032 扩展）
 
 - 文章与词条正文渲染域已由 `css/article-markdown.css`（`.sl-md-article`）与图书馆站点外壳彻底分离，只复用主题色板与字体令牌；`.sl-md-article` 显式关闭首行缩进、两端对齐、首字下沉 `::first-letter` 及 SVG `max-width` 压缩，避免网站级样式干扰 MathJax 矩阵渲染。
 - 由 `js/library-dynamic.js` 的 `TOC.init()` 在目录扫描阶段统一支持 `h1`–`h6` 六级标题：以页面内实际出现的最高级标题为根层级动态计算多级数字序号（`1.`、`1.1`、`1.1.1`…），同步前置 `.sl-heading-num` 并写入悬浮目录（`.auto-toc-level-1` 至 `.auto-toc-level-6`，采用逐级递减 `px` 字号 `14px -> 10.6px`，悬浮按钮与面板颜色统一绑定 `var(--color-bg)` / `var(--color-accent)` / `var(--color-text)`）。
-- 样式在 `css/article-markdown.css`、`css/style.css` 与 `css/library-refit.css` 均完整覆盖 `.sl-md-article h1..h6` / `.content-main h1..h6` / `.left-align h1..h6` / `.kh-content h1..h6` 逐级递减字号阶梯。
+- 样式在 `css/article-markdown.css`、`css/style.css` 与 `css/library-refit.css` 均完整覆盖 `.sl-md-article h1..h6` / `.content-main h1..h6` / `.left-align h1..h6` / `.kh-content h1..h6` 逐级递减字号阶梯；正文行内/块级基础排印统一覆盖 `strong, b`（`font-weight: 700` 与 `font-synthesis: weight style`，`SitePref` 在线的 Source Serif 4 / EB Garamond 同步补齐 `700.css` 避免系统宋体与思源宋体字重断层）、`em, i`、`del, s`、`u, ins`、`blockquote`（左竖线 + `--color-bg-subtle` + 关闭 `p` 首行缩进）、普通 `ul/ol`（关闭 `li > p`、`td p`、`th p`、`.callout p`、`details p` 首行缩进）、`sup/sub`（`line-height: 0` 防止上标撑大行高）与 `kbd`，并同步至 `StyleEnforcer` 兜底段。
 - 收藏按钮（`BM.addBtn`）显式跳过 `.sl-md-article` / `.left-align` / `.kh-content` 内部所有 `<h1>`，正文 `<h1>` 绝不会再抢占收藏按钮。
 - 数学公式包裹容器 `.sl-math-block`（独立居中、禁用首行缩进与字母间距、横向溢出可滚）与 `.sl-math-inline` 配合 `mjx-container`、`mjx-container *` 与 `mjx-container svg` 样式，保证宽矩阵与等式在桌面与移动端均无错位、不拆行、不溢出；新增 `<mark>` 高亮与 `.sl-task` / `.sl-task-done` 任务方框样式。
 - 若标题文本已以数字或中文序号（如 `1.`、`1.1`、`一、`）开头则自动跳过，避免重复编号；新闻海报标题（`.news-featured-title`）、词条主标题（`.kh-entry-title`）、侧栏与弹窗内标题，以及带 `data-no-toc` 属性的标题或其后代均不参与目录与编号。

@@ -959,7 +959,7 @@
   };
 
   /* ========== 8. VERSION ========== */
-  var Ver = { v: 'alpha-031',
+  var Ver = { v: 'alpha-032',
     init: function() {
       var footer = $q('.copyright-color') || $q('footer .copyright-text') || $q('.copyright-text');
       if (!footer || $q('.sl-version')) return;
@@ -1026,6 +1026,13 @@
         '.content-main :not(pre)>code,.left-align :not(pre)>code,.kh-content :not(pre)>code,.section-content :not(pre)>code,code.sl-inline-code{font-family:var(--sl-font-code,monospace)!important;background-color:var(--color-bg-subtle)!important;color:var(--color-accent)!important;padding:2px 6px!important;margin:0 2px!important;border:1px solid var(--color-border)!important;border-radius:0!important;font-size:0.88em!important;}' +
         '.content-main pre,.left-align pre,.kh-content pre,.section-content pre,pre.sl-code-block{background-color:var(--color-bg-subtle)!important;border:1px solid var(--color-border)!important;border-left:4px solid var(--color-accent)!important;padding:16px!important;margin:16px 0!important;overflow-x:auto!important;border-radius:0!important;line-height:1.55!important;}' +
         '.content-main pre code,.left-align pre code,.kh-content pre code,.section-content pre code,pre.sl-code-block code{background:transparent!important;border:none!important;padding:0!important;margin:0!important;color:var(--color-text-main)!important;font-size:inherit!important;}' +
+        /* 正文加粗 / 斜体 / 删除线 / 引用块兜底（700 字重配合思源宋体/系统宋体） */
+        '.left-align,.content-main,.kh-content,.sl-md-article{font-synthesis:weight style;}' +
+        '.left-align strong,.content-main strong,.kh-content strong,.sl-md-article strong,.left-align b,.content-main b,.kh-content b,.sl-md-article b{font-weight:700!important;color:var(--color-text);}' +
+        '.left-align em,.content-main em,.kh-content em,.sl-md-article em,.left-align i,.content-main i,.kh-content i,.sl-md-article i{font-style:italic;}' +
+        '.left-align del,.content-main del,.kh-content del,.sl-md-article del,.left-align s,.content-main s,.kh-content s,.sl-md-article s{text-decoration:line-through;color:var(--color-text-secondary);}' +
+        '.left-align blockquote,.content-main blockquote,.kh-content blockquote,.sl-md-article blockquote{margin:1.1em 0;padding:10px 16px;border-left:3px solid var(--color-accent);background-color:var(--color-bg-subtle);color:var(--color-text-secondary);}' +
+        '.left-align blockquote p,.content-main blockquote p,.kh-content blockquote p,.sl-md-article blockquote p,.left-align li>p,.content-main li>p,.kh-content li>p,.sl-md-article li>p{text-indent:0!important;}' +
         /* 阅读进度条 */
         '#sl-reading-progress{position:fixed;top:0;left:0;height:6px;background:#7fb3d5;z-index:9999;transition:width 0.1s ease-out;width:0;pointer-events:none;}' +
         /* 隐藏内联目录 */
@@ -1889,8 +1896,8 @@
     { key: 'sans', label: '无衬线', font: null, desc: '系统黑体，屏幕默认' },
     { key: 'songti', label: '系统宋体', font: null, desc: '思源宋体/宋体，本地无需下载' },
     { key: 'notoserif', label: '思源宋体', font: ['@fontsource/noto-serif-sc@5/400.css', '@fontsource/noto-serif-sc@5/700.css'], desc: 'Noto Serif SC（SIL OFL）' },
-    { key: 'sourceserif', label: 'Source Serif', font: ['@fontsource/source-serif-4@5/400.css', '@fontsource/source-serif-4@5/600.css'], desc: '拉丁文用 Source Serif 4' },
-    { key: 'garamond', label: 'Garamond', font: ['@fontsource/eb-garamond@5/400.css', '@fontsource/eb-garamond@5/600.css'], desc: 'EB Garamond（SIL OFL）老书卷气' }
+    { key: 'sourceserif', label: 'Source Serif', font: ['@fontsource/source-serif-4@5/400.css', '@fontsource/source-serif-4@5/600.css', '@fontsource/source-serif-4@5/700.css'], desc: '拉丁文用 Source Serif 4' },
+    { key: 'garamond', label: 'Garamond', font: ['@fontsource/eb-garamond@5/400.css', '@fontsource/eb-garamond@5/600.css', '@fontsource/eb-garamond@5/700.css'], desc: 'EB Garamond（SIL OFL）老书卷气' }
   ];
   var SIZES = [{ key: 'compact', label: '紧凑' }, { key: 'normal', label: '标准' }, { key: 'large', label: '偏大' }, { key: 'xlarge', label: '特大' }];
   var MEASURES = [{ key: 'narrow', label: '窄栏' }, { key: 'normal', label: '标准' }, { key: 'wide', label: '宽栏' }, { key: 'full', label: '全宽' }];

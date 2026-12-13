@@ -25,7 +25,7 @@
   <div class="content-width-limiter">
     <div class="content-main">
       <div class="quote-box-grey">
-        <div class="left-align">2026-12-13 · 修正动态目录 H 级字号倒置与悬浮目录按钮/面板主题联动 · 新增「预上传文章」分类与专用子页面 · 同步分离文章 Markdown 渲染域与全站 H1–H6 · alpha-031</div>
+        <div class="left-align">2026-12-13 · 修复正文加粗失效与缺失的基础排印（700 字重、引用块、列表、斜体、删除线、上下标） · 修正动态目录 H 级字号倒置与悬浮按钮主题联动 · 新增「预上传文章」分类与子页面 · alpha-032</div>
       </div>
 
       <section class="notice-header page-header-section">
@@ -46,8 +46,11 @@
           <p>- 悬浮目录按钮（<code>#sl-toc-float-btn</code>）将原生彩色书本字符替换为随 <code>currentColor</code> 变色的单线内联 SVG 图标，并将按钮与悬浮目录面板（<code>#sl-toc-float-panel</code>）在 <code>StyleEnforcer</code> 中的全部硬编码色值改回主题令牌（<code>--color-bg</code> / <code>--color-accent</code> / <code>--color-text</code> / <code>--color-border</code>），随六套配色与明暗切换实时联动。</p>
           <p><strong>6. 新增「预上传文章」分类与专用预览子页面（<code>library/prelaunch/index.html</code>、<code>library/library.html</code>、<code>en/library/library.html</code>）</strong></p>
           <p>- 新建 <code>library/prelaunch/index.html</code> 专门展示静默预上传的长篇文章（点击即阅读），在中英文 <code>library.html</code> 末尾新增「预上传文章 / Pre-Launch Articles」分类入口；预上线期间文章不进入主页新闻、最新文章横幅、主要文章分类列表与站内搜索。</p>
-          <p><strong>7. 全局版本号递增</strong></p>
-          <p>- <code>js/library-dynamic.js</code> 中的 <code>var Ver</code> 推进至 <code>alpha-031</code>（同日含 <code>alpha-029</code> / <code>alpha-030</code> 扩展），通过 <code>node --check</code> 语法校验。</p>
+          <p><strong>7. 修复正文加粗不生效与同类基础排印缺失（<code>css/style.css</code>、<code>css/article-markdown.css</code>、<code>css/library-refit.css</code>、<code>js/library-dynamic.js</code>）</strong></p>
+          <p>- <code>style.css</code> 与 <code>article-markdown.css</code> 将 <code>strong</code> 升级为 <code>strong, b { font-weight: 700; }</code> 并显式声明 <code>font-synthesis: weight style</code>；同步为在线 <code>Source Serif 4</code> 与 <code>EB Garamond</code> 补齐 <code>700.css</code> 字重加载，解决此前因 <code>font-weight: 600</code> 与思源宋体/系统宋体字重断层导致的加粗无变化问题。</p>
+          <p>- 在 <code>style.css</code>、<code>article-markdown.css</code> 与 <code>StyleEnforcer</code> 兜底段补齐此前缺失的正文基础排印：<code>em/i</code> 斜体、<code>del/s</code> 删除线、<code>u/ins</code> 下划线、<code>blockquote</code> 引用块（主题左竖线 + 浅底 + 关闭内部段落首行缩进）、普通有序/无序列表（关闭 <code>li &gt; p</code> 首行缩进）、<code>sup/sub</code> 上下标（<code>line-height: 0</code> 防止撑大行距）与 <code>kbd</code> 按键样式；<code>library-refit.css</code> 同步关闭引用/列表/表格/组件框内部段落的首行缩进。</p>
+          <p><strong>8. 全局版本号递增</strong></p>
+          <p>- <code>js/library-dynamic.js</code> 中的 <code>var Ver</code> 推进至 <code>alpha-032</code>（同日含 <code>alpha-029</code> / <code>alpha-030</code> / <code>alpha-031</code> 扩展），通过 <code>node --check</code> 语法校验。</p>
         </div>
       </section>
 
@@ -64,7 +67,7 @@
         <h2 id="section-3" class="section-title-text-main">三、规范变更</h2>
         <div class="section-content left-align">
           <p><strong>1. 视觉组件标准与网站规范四处同步</strong></p>
-          <p>- 同步更新 <code>.trae/rules/visual-components.md</code>、<code>library/visual-components.html</code>、<code>.zcode/skills/sl-visual-components/SKILL.md</code> 与 <code>.reasonix/skills/sl-visual-components/SKILL.md</code>（纳入 <code>css/article-markdown.css</code> / <code>.sl-md-article</code> 正文渲染域分离、悬浮目录字号阶梯修正与 SVG 主题按钮、H1–H6 与六级自动编号、<code>.sl-math-block</code> / <code>mjx-container</code>、<code>&lt;mark&gt;</code> 高亮与 <code>.sl-task</code> 任务方框）；同步 <code>project_rules.md</code> 与两套 <code>sl-website-rules</code> 至 <code>alpha-031</code>。</p>
+          <p>- 同步更新 <code>.trae/rules/visual-components.md</code>、<code>library/visual-components.html</code>、<code>.zcode/skills/sl-visual-components/SKILL.md</code> 与 <code>.reasonix/skills/sl-visual-components/SKILL.md</code>（纳入 <code>css/article-markdown.css</code> / <code>.sl-md-article</code> 正文渲染域分离、正文加粗 700 字重与引用/列表/斜体/删除线/上下标/按键排印、悬浮目录字号阶梯修正与 SVG 主题按钮、H1–H6 与六级自动编号、<code>.sl-math-block</code> / <code>mjx-container</code>、<code>&lt;mark&gt;</code> 高亮与 <code>.sl-task</code> 任务方框）；同步 <code>project_rules.md</code> 与两套 <code>sl-website-rules</code> 至 <code>alpha-032</code>。</p>
         </div>
       </section>
 

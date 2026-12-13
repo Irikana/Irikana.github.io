@@ -45,7 +45,7 @@
             <div class="function-box-blue">
               <p>本文档定义了项目中所有 UI 组件的标准样式。开发新页面或修改现有页面时，应直接复制对应组件的样式代码，以确保全站视觉一致性。</p>
               <p>每个组件下方展示「实际渲染效果」和「对应代码」，方便直观对比参考。</p>
-              <p>本页最后同步：alpha-031（与 .trae/rules/visual-components.md 及 style.css / library-refit.css / article-markdown.css / library-dynamic.js 实际实现对齐，全面隔离文章正文渲染域 .sl-md-article、修正悬浮目录 H 级字号阶梯与主题配色联动、完善 H1–H6 标题阶梯与防拆行公式容器）。</p>
+              <p>本页最后同步：alpha-032（与 .trae/rules/visual-components.md 及 style.css / library-refit.css / article-markdown.css / library-dynamic.js 实际实现对齐，统一修复正文加粗 700 字重断层、补充引用/列表/斜体/删除线/上下标/按键排印并隔离 .sl-md-article 正文渲染域）。</p>
             </div>
           </div>
         </section>
@@ -1635,12 +1635,13 @@ HTML: 使用 &lt;code&gt;git status&lt;/code&gt; 检查状态</code></pre>
                   <li>已有数字或中文序号（如 <code>1.</code>、<code>1.1</code>、<code>一、</code>）的标题自动跳过编号；需要让示例标题不进入目录时可在标题或其外层容器标注 <code>data-no-toc</code>。</li>
                 </ul>
 
-                <h3 id="section-9-9" class="subsection-header" style="margin-top:32px;">9.9 文本高亮与任务列表（mark / .sl-task，alpha-029）</h3>
-                <p>用途：Markdown 扩展语法 <code>==高亮==</code> 与任务清单（<code>- [ ]</code> / <code>- [x]</code>）的统一直角样式，全部读取主题令牌。</p>
+                <h3 id="section-9-9" class="subsection-header" style="margin-top:32px;">9.9 正文基础排印、文本高亮与任务列表（strong/blockquote/mark/.sl-task，alpha-029 / alpha-032）</h3>
+                <p>用途：统一正文区域（<code>.sl-md-article</code> / <code>.left-align</code> / <code>.content-main</code>）的 <strong>加粗（700 字重）</strong>、<em>斜体</em>、<del>删除线</del>、<u>下划线</u>、<code>blockquote</code> 引用块、普通有序/无序列表、<code>sup/sub</code> 上下标、<code>kbd</code> 按键、<code>==高亮==</code> 与任务清单（<code>- [ ]</code> / <code>- [x]</code>）样式，全部读取主题令牌且禁用列表/引用内部段落的首行缩进。</p>
 
                 <p style="font-weight:600;margin-top:16px;margin-bottom:8px;">实际效果：</p>
-                <div style="background:var(--color-bg);border:1px solid var(--color-border);padding:16px;">
-                  <p>在正文中可用 <mark>重点高亮标记</mark> 标出关键论断，与主题色体系保持协调。</p>
+                <div class="sl-md-article" style="background:var(--color-bg);border:1px solid var(--color-border);padding:16px;">
+                  <p>正文中支持 <strong>粗体强调</strong>、<em>斜体标注</em>、<del>删除内容</del>、<kbd>Ctrl</kbd>+<kbd>S</kbd> 与 <mark>重点高亮标记</mark>，以及上标脚注<sup>[1]</sup>。</p>
+                  <blockquote><p>引用块左侧带主题强调线与柔和底色，内部段落关闭首行缩进。</p></blockquote>
                   <ul class="sl-task-list">
                     <li class="sl-task-item"><span class="sl-task sl-task-done" aria-label="已完成"></span>已完成条目示例</li>
                     <li class="sl-task-item"><span class="sl-task" aria-label="未完成"></span>待完成条目示例</li>

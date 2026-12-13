@@ -11,6 +11,7 @@
   color: var(--color-text);
   overflow-wrap: break-word;
   word-wrap: break-word;
+  font-synthesis: weight style;
 }
 
 /* ---------- 1. H1–H6 正文标题阶梯（独立于站点页面外壳标题） ---------- */
@@ -155,7 +156,87 @@
   max-width: none !important;
 }
 
-/* ---------- 3. 高亮 / 任务方框 / 脚注 / 代码 / 表格（全零圆角、全走主题令牌） ---------- */
+/* ---------- 3. 行内排版 / 引用 / 列表 / 高亮 / 任务方框 / 脚注 / 代码 / 表格（全零圆角、全走主题令牌） ---------- */
+.sl-md-article strong,
+.sl-md-article b {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.sl-md-article em,
+.sl-md-article i {
+  font-style: italic;
+}
+
+.sl-md-article del,
+.sl-md-article s {
+  text-decoration: line-through;
+  color: var(--color-text-secondary);
+}
+
+.sl-md-article u,
+.sl-md-article ins {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sl-md-article blockquote {
+  margin: 1.1em 0;
+  padding: 10px 16px;
+  border-left: 3px solid var(--color-accent);
+  background-color: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+  border-radius: 0;
+}
+
+.sl-md-article blockquote p {
+  margin: 0.45em 0;
+  text-indent: 0 !important;
+}
+
+.sl-md-article ul:not(.sl-task-list),
+.sl-md-article ol {
+  margin: 0.9em 0;
+  padding-left: 1.65em;
+  line-height: 1.85;
+}
+
+.sl-md-article li {
+  margin: 0.28em 0;
+}
+
+.sl-md-article li > p {
+  margin: 0.35em 0;
+  text-indent: 0 !important;
+}
+
+.sl-md-article sup,
+.sl-md-article sub {
+  font-size: 0.78em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+.sl-md-article sup { top: -0.45em; }
+.sl-md-article sub { bottom: -0.25em; }
+
+.sl-md-article kbd {
+  font-family: var(--sl-font-code, monospace);
+  font-size: 0.85em;
+  padding: 1px 5px;
+  border: 1px solid var(--color-border-dark);
+  background-color: var(--color-bg-subtle);
+  color: var(--color-text);
+  border-radius: 0;
+}
+
+.sl-md-article hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 1.8em 0;
+}
+
 .sl-md-article mark {
   background-color: rgba(241, 196, 15, 0.32);
   color: var(--color-text);
