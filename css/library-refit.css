@@ -1179,11 +1179,22 @@ html[data-sl-indent="on"] .section-content > p:first-child::first-letter {
   margin: var(--space-lg) 0 var(--space-sm, 8px) 0 !important;
 }
 
-/* 通用 h1-h4（知识馆等页面）同步阶梯 */
-.content-main h1, .kh-main h1 { font-size: clamp(23px, 3.4vw, 29px) !important; font-family: var(--sl-font-head); letter-spacing: 1.5px; }
-.content-main h2, .kh-main h2 { font-size: clamp(19px, 2.3vw, 22px) !important; font-family: var(--sl-font-head); }
-.content-main h3, .kh-main h3 { font-size: clamp(17px, 1.9vw, 18.5px) !important; font-family: var(--sl-font-head); }
-.content-main h4, .kh-main h4 { font-size: clamp(15.5px, 1.6vw, 16.5px) !important; font-family: var(--sl-font-head); }
+/* 通用 h1-h6（正文与知识馆等页面）同步逐级递减阶梯 */
+.content-main h1, .kh-main h1 { font-size: clamp(23px, 3.2vw, 28px) !important; font-family: var(--sl-font-head); letter-spacing: 1.5px; }
+.content-main h2, .kh-main h2 { font-size: clamp(19.5px, 2.3vw, 22.5px) !important; font-family: var(--sl-font-head); }
+.content-main h3, .kh-main h3 { font-size: clamp(17.5px, 1.9vw, 19.5px) !important; font-family: var(--sl-font-head); }
+.content-main h4, .kh-main h4 { font-size: clamp(16px, 1.65vw, 17.5px) !important; font-family: var(--sl-font-head); }
+.content-main h5, .kh-main h5 { font-size: clamp(15px, 1.5vw, 16px) !important; font-family: var(--sl-font-head); color: var(--color-text-secondary); }
+.content-main h6, .kh-main h6 { font-size: clamp(14px, 1.4vw, 15px) !important; font-family: var(--sl-font-head); color: var(--color-text-light); letter-spacing: 0.5px; }
+
+/* 独立公式不吃正文两端对齐与首行缩进 */
+.content-main p:has(> .sl-math-block),
+.left-align p:has(> .sl-math-block),
+.sl-math-block {
+  text-align: center !important;
+  text-align-last: center !important;
+  text-indent: 0 !important;
+}
 
 /* 章节容器节奏 */
 .section-content { margin-bottom: var(--space-xl); }

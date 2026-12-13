@@ -44,7 +44,7 @@
             <div class="function-box-blue">
               <p>本文档定义了项目中所有 UI 组件的标准样式。开发新页面或修改现有页面时，应直接复制对应组件的样式代码，以确保全站视觉一致性。</p>
               <p>每个组件下方展示「实际渲染效果」和「对应代码」，方便直观对比参考。</p>
-              <p>本页最后同步：alpha-028（与 .trae/rules/visual-components.md 及 style.css / library-refit.css / library-dynamic.js 实际实现对齐）。</p>
+              <p>本页最后同步：alpha-029（与 .trae/rules/visual-components.md 及 style.css / library-refit.css / library-dynamic.js 实际实现对齐，全面支持 H1–H6 标题阶梯、多级目录编号、防溢出数学公式容器 .sl-math-block 与高亮/任务方框）。</p>
             </div>
           </div>
         </section>
@@ -1266,9 +1266,10 @@ SlPop.toast('该内容已下架', 'warn'); // 警告（红）</code></pre>
                 <p>牛顿第二定律 $F=ma$ 是经典力学的基础。</p>
                 <p>单摆周期公式为 $T=2\pi\sqrt{\dfrac{l}{g}}$。</p>
 
-                <p style="font-weight:600;margin-top:20px;margin-bottom:8px;">实际效果（独立公式，居中）：</p>
-                <p style="text-align:center; margin:16px 0;">$$E = mc^2$$</p>
-                <p style="text-align:center; margin:16px 0;">$$\dfrac{1}{2}mv_0^2 + mgh = \dfrac{1}{2}mv^2$$</p>
+                <p style="font-weight:600;margin-top:20px;margin-bottom:8px;">实际效果（独立公式与矩阵，使用 <code>.sl-math-block</code> 容器居中且防溢出）：</p>
+                <p><span class="sl-math-block">$$E = mc^2$$</span></p>
+                <p><span class="sl-math-block">$$\dfrac{1}{2}mv_0^2 + mgh = \dfrac{1}{2}mv^2$$</span></p>
+                <p><span class="sl-math-block">$$A = \begin{pmatrix} a_{11} &amp; a_{12} \\ a_{21} &amp; a_{22} \end{pmatrix}$$</span></p>
 
                 <p style="font-weight:600;margin-top:24px;margin-bottom:8px;">HTML 代码（引入方式：在含数学公式的页面的 &lt;head&gt; 中、&lt;/head&gt; 之前添加）：</p>
                 <pre style="background:#f5f5f5;padding:16px;border-radius:0;overflow-x:auto;font-size:13px;line-height:1.6;color:#333;border:1px solid #e0e0e0;"><code>&lt;script&gt;
@@ -1279,17 +1280,18 @@ MathJax = {
 &lt;/script&gt;
 &lt;script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"&gt;&lt;/script&gt;</code></pre>
 
-                <p style="font-weight:600;margin-top:16px;margin-bottom:8px;">行内公式：用 $...$ 包裹</p>
-                <pre style="background:#f5f5f5;padding:16px;border-radius:0;overflow-x:auto;font-size:13px;line-height:1.6;color:#333;border:1px solid #e0e0e0;"><code>&lt;p&gt;牛顿第二定律 $F=ma$ 是经典力学的基础。&lt;/p&gt;
-&lt;p&gt;单摆周期公式为 $T=2\pi\sqrt{\dfrac{l}{g}}$。&lt;/p&gt;</code></pre>
+                <p style="font-weight:600;margin-top:16px;margin-bottom:8px;">行内公式：用 <code>.sl-math-inline</code> 或 $...$ 包裹</p>
+                <pre style="background:#f5f5f5;padding:16px;border-radius:0;overflow-x:auto;font-size:13px;line-height:1.6;color:#333;border:1px solid #e0e0e0;"><code>&lt;p&gt;牛顿第二定律 &lt;span class="sl-math-inline"&gt;$F=ma$&lt;/span&gt; 是经典力学的基础。&lt;/p&gt;
+&lt;p&gt;单摆周期公式为 &lt;span class="sl-math-inline"&gt;$T=2\pi\sqrt{\dfrac{l}{g}}$&lt;/span&gt;。&lt;/p&gt;</code></pre>
 
-                <p style="font-weight:600;margin-top:16px;margin-bottom:8px;">独立公式：用 $$...$$ 包裹并居中显示</p>
-                <pre style="background:#f5f5f5;padding:16px;border-radius:0;overflow-x:auto;font-size:13px;line-height:1.6;color:#333;border:1px solid #e0e0e0;"><code>&lt;p style="text-align:center; margin:16px 0;"&gt;$$E = mc^2$$&lt;/p&gt;
-&lt;p style="text-align:center; margin:16px 0;"&gt;$$\dfrac{1}{2}mv_0^2 + mgh = \dfrac{1}{2}mv^2$$&lt;/p&gt;</code></pre>
+                <p style="font-weight:600;margin-top:16px;margin-bottom:8px;">独立公式与矩阵：用 <code>.sl-math-block</code> 包裹（alpha-029 起居中、取消首行缩进并支持横向滚动）</p>
+                <pre style="background:#f5f5f5;padding:16px;border-radius:0;overflow-x:auto;font-size:13px;line-height:1.6;color:#333;border:1px solid #e0e0e0;"><code>&lt;p&gt;&lt;span class="sl-math-block"&gt;$$E = mc^2$$&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;&lt;span class="sl-math-block"&gt;$$A = \begin{pmatrix} a_{11} &amp;amp; a_{12} \\ a_{21} &amp;amp; a_{22} \end{pmatrix}$$&lt;/span&gt;&lt;/p&gt;</code></pre>
 
                 <p style="font-weight:600;margin-top:16px;margin-bottom:8px;">规范要求：</p>
                 <ul style="padding-left:20px;font-size:14px;line-height:1.8;">
-                  <li>不含数学公式的页面<strong>不添加</strong> MathJax（避免不必要的加载）</li>
+                  <li>不含数学公式的页面<strong>不添加</strong> MathJax（避免不必要的加载）；SlyWrite 渲染检测到公式时自动注入 MathJax</li>
+                  <li>独立公式优先使用 <code>&lt;span class="sl-math-block"&gt;$$...$$&lt;/span&gt;</code>（清除正文首行缩进与两端对齐，宽矩阵在移动端自动横向滚动不撑破版心）</li>
                   <li>独立公式段落<strong>不设置</strong> <code>font-size</code>（由 MathJax 控制渲染尺寸）</li>
                   <li>变量字母（如 $m$、$v$、$g$）也用 <code>$...$</code> 包裹，确保排版一致</li>
                   <li>使用 <code>\dfrac</code> 而非 <code>\frac</code>，以保证分数在行内也有足够大小</li>
@@ -1604,6 +1606,58 @@ HTML: 使用 &lt;code&gt;git status&lt;/code&gt; 检查状态</code></pre>
                   <div class="subsection-header">四级标题示例 — .subsection-header</div>
                   <div class="sub-subsection-header">五级标题示例 — .sub-subsection-header</div>
                 </div>
+
+                <h3 id="section-9-8-h1h6" class="subsection-header" style="margin-top:32px;">9.8 标题自动数字序号与正文 H1–H6（.sl-heading-num，alpha-028 / alpha-029）</h3>
+                <p>用途：Markdown 渲染输出的正文 <code>&lt;h1&gt;</code> 至 <code>&lt;h6&gt;</code> 在全站（主馆正文与知识馆词条）均具备逐级递减字号与层次装饰；<code>TOC.init()</code> 自动扫描 <code>h1</code>–<code>h6</code>，以页面实际最高级标题为根动态计算六级数字序号（<code>1.</code>、<code>1.1</code>、<code>1.1.1</code>…），同步前置 <code>.sl-heading-num</code> 并写入目录（<code>.auto-toc-level-1</code> 至 <code>.auto-toc-level-6</code>）。</p>
+
+                <p style="font-weight:600;margin-top:16px;margin-bottom:8px;">实际效果（正文 H1–H6 阶梯直读；示例容器标记 <code>data-no-toc</code> 不混入本页目录）：</p>
+                <div class="left-align" data-no-toc style="background:var(--color-bg);border:1px solid var(--color-border);padding:16px;">
+                  <h1><span class="sl-heading-num">1.</span>一级正文标题 — h1</h1>
+                  <h2><span class="sl-heading-num">1.1</span>二级正文标题 — h2</h2>
+                  <h3><span class="sl-heading-num">1.1.1</span>三级正文标题 — h3</h3>
+                  <h4><span class="sl-heading-num">1.1.1.1</span>四级正文标题 — h4</h4>
+                  <h5><span class="sl-heading-num">1.1.1.1.1</span>五级正文标题 — h5</h5>
+                  <h6><span class="sl-heading-num">1.1.1.1.1.1</span>六级正文标题 — h6</h6>
+                </div>
+
+                <p style="font-weight:600;margin-top:20px;margin-bottom:8px;">Markdown 代码：</p>
+                <pre style="background:#f5f5f5;padding:16px;border-radius:0;overflow-x:auto;font-size:13px;line-height:1.6;color:#333;border:1px solid #e0e0e0;"><code># 一级正文标题
+## 二级正文标题
+### 三级正文标题
+#### 四级正文标题
+##### 五级正文标题
+###### 六级正文标题</code></pre>
+
+                <p style="font-weight:600;margin-top:16px;margin-bottom:8px;">使用说明：</p>
+                <ul style="padding-left:20px;font-size:14px;line-height:1.8;">
+                  <li>收藏按钮（<code>BM.addBtn</code>）锚点按 <code>.page-title-main</code> -&gt; <code>.kh-entry-title</code> -&gt; <code>header h1</code> -&gt; <code>.works-hero h1</code> -&gt; <code>h1</code> 顺序查找，正文中使用 <code># H1</code> 不会抢占收藏按钮。</li>
+                  <li>已有数字或中文序号（如 <code>1.</code>、<code>1.1</code>、<code>一、</code>）的标题自动跳过编号；需要让示例标题不进入目录时可在标题或其外层容器标注 <code>data-no-toc</code>。</li>
+                </ul>
+
+                <h3 id="section-9-9" class="subsection-header" style="margin-top:32px;">9.9 文本高亮与任务列表（mark / .sl-task，alpha-029）</h3>
+                <p>用途：Markdown 扩展语法 <code>==高亮==</code> 与任务清单（<code>- [ ]</code> / <code>- [x]</code>）的统一直角样式，全部读取主题令牌。</p>
+
+                <p style="font-weight:600;margin-top:16px;margin-bottom:8px;">实际效果：</p>
+                <div style="background:var(--color-bg);border:1px solid var(--color-border);padding:16px;">
+                  <p>在正文中可用 <mark>重点高亮标记</mark> 标出关键论断，与主题色体系保持协调。</p>
+                  <ul class="sl-task-list">
+                    <li class="sl-task-item"><span class="sl-task sl-task-done" aria-label="已完成"></span>已完成条目示例</li>
+                    <li class="sl-task-item"><span class="sl-task" aria-label="未完成"></span>待完成条目示例</li>
+                  </ul>
+                </div>
+
+                <p style="font-weight:600;margin-top:20px;margin-bottom:8px;">HTML / Markdown 代码：</p>
+                <pre style="background:#f5f5f5;padding:16px;border-radius:0;overflow-x:auto;font-size:13px;line-height:1.6;color:#333;border:1px solid #e0e0e0;"><code>Markdown:
+==重点高亮标记==
+- [x] 已完成条目示例
+- [ ] 待完成条目示例
+
+HTML:
+&lt;mark&gt;重点高亮标记&lt;/mark&gt;
+&lt;ul class="sl-task-list"&gt;
+  &lt;li class="sl-task-item"&gt;&lt;span class="sl-task sl-task-done"&gt;&lt;/span&gt;已完成条目示例&lt;/li&gt;
+  &lt;li class="sl-task-item"&gt;&lt;span class="sl-task"&gt;&lt;/span&gt;待完成条目示例&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
 
               </div>
             </div>

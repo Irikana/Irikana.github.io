@@ -3724,8 +3724,35 @@ details details {
   background-color: rgba(44, 62, 80, 0.06);
 }
 
-.auto-toc-level-3 {
+.auto-toc-level-1 {
+  padding-left: 10px;
+  font-weight: 600;
+}
+
+.auto-toc-level-2 {
   padding-left: 16px;
+}
+
+.auto-toc-level-3 {
+  padding-left: 24px;
+  font-size: 0.94em;
+}
+
+.auto-toc-level-4 {
+  padding-left: 32px;
+  font-size: 0.9em;
+}
+
+.auto-toc-level-5 {
+  padding-left: 40px;
+  font-size: 0.87em;
+  color: var(--color-text-light);
+}
+
+.auto-toc-level-6 {
+  padding-left: 48px;
+  font-size: 0.84em;
+  color: var(--color-text-light);
 }
 
 /* ========== Dynamic Features - Theme Toggle ========== */
@@ -4800,6 +4827,116 @@ html[data-sl-variant="light"] {
   color: var(--color-accent);
   margin-right: 0.35em;
   letter-spacing: 0;
+}
+
+/* ========== Prose H1–H6 Hierarchy (正文全六级标题阶梯) ========== */
+.left-align h1, .content-main h1, .kh-content h1 {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-accent);
+  border-bottom: 2px solid var(--color-accent);
+  padding-bottom: 6px;
+  margin: 1.6em 0 0.8em;
+}
+.left-align h2, .content-main h2, .kh-content h2 {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 4px;
+  margin: 1.5em 0 0.7em;
+}
+.left-align h3, .content-main h3, .kh-content h3 {
+  font-size: 18.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--color-text);
+  border-left: 3px solid var(--color-accent);
+  padding-left: 10px;
+  margin: 1.35em 0 0.6em;
+}
+.left-align h4, .content-main h4, .kh-content h4 {
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  border-left: 2px solid var(--color-border-dark);
+  padding-left: 8px;
+  margin: 1.2em 0 0.5em;
+}
+.left-align h5, .content-main h5, .kh-content h5 {
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  margin: 1.1em 0 0.45em;
+}
+.left-align h6, .content-main h6, .kh-content h6 {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-text-light);
+  letter-spacing: 0.4px;
+  margin: 1em 0 0.4em;
+}
+
+/* ========== MathJax & Markdown Extensions (公式防溢出 / 高亮 / 任务方框) ========== */
+.sl-math-block {
+  display: block;
+  text-align: center;
+  text-indent: 0 !important;
+  margin: 1em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.sl-math-inline {
+  display: inline;
+  text-indent: 0;
+}
+mjx-container {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+mjx-container[display="true"] {
+  margin: 0.9em 0 !important;
+  padding: 2px 0;
+}
+.content-main mark, .left-align mark, .kh-content mark {
+  background-color: rgba(241, 196, 15, 0.32);
+  color: var(--color-text);
+  padding: 0 3px;
+  border-radius: 0;
+}
+ul.sl-task-list {
+  list-style: none;
+  padding-left: 0.4em;
+}
+li.sl-task-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45em;
+}
+.sl-task {
+  display: inline-block;
+  min-width: 1.5em;
+  text-align: center;
+  font-family: var(--sl-font-code, monospace);
+  font-size: 0.88em;
+  color: var(--color-accent);
+  border: 1px solid var(--color-border-dark);
+  background-color: var(--color-bg-subtle);
+  padding: 0 2px;
+  border-radius: 0;
+}
+.sl-task-done {
+  color: #1e7e4f;
+  border-color: #1e7e4f;
 }
 
 /* ========== Article History Diff Modal (文章历史改动对比) ========== */

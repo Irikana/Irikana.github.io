@@ -1746,7 +1746,10 @@ function greet() {
 | 四级 | `.subsection-header` | 15.5 ~ 16.5px | 字距 2.4px + `::after` 横贯细线 |
 | 五级 | `.sub-subsection-header` | 15px | 弱色无竖线 |
 
-### 9.8 标题自动数字序号（`.sl-heading-num`，alpha-028）
+### 9.8 标题自动数字序号与正文 H1–H6（`.sl-heading-num`，alpha-028 / alpha-029 扩展）
 
-- 由 `js/library-dynamic.js` 的 `TOC.init()` 在目录扫描阶段统一为 `h2`、`h3` 自动前置 `.sl-heading-num` 序号（H2 为 `1.`、`2.`、`3.`，H3 为 `1.1`、`1.2`、`2.1`），并同步写入目录链接文本，便于肉眼快速区分主标题与子标题层级。
-- 若标题文本已以数字或中文序号（如 `1.`、`1.1`、`一、`）开头则自动跳过，避免重复编号；新闻海报标题（`.news-featured-title`）、侧栏与弹窗内标题不参与编号。
+- 由 `js/library-dynamic.js` 的 `TOC.init()` 在目录扫描阶段统一支持 `h1`–`h6` 六级标题：以页面内实际出现的最高级标题为根层级动态计算多级数字序号（`1.`、`1.1`、`1.1.1`…），同步前置 `.sl-heading-num` 并写入悬浮目录（`.auto-toc-level-1` 至 `.auto-toc-level-6`）。
+- 样式在 `css/style.css` 与 `css/library-refit.css` 均完整覆盖 `.content-main h1..h6` / `.left-align h1..h6` / `.kh-content h1..h6` 逐级递减字号阶梯。
+- 收藏按钮（`BM.addBtn`）优先锚定 `.page-title-main` / `.kh-entry-title` / `header h1`，正文中的 `<h1>` 不会再抢占收藏按钮。
+- 数学公式包裹容器 `.sl-math-block`（独立居中、禁用首行缩进、横向溢出可滚）与 `.sl-math-inline` 配合 `mjx-container` 样式，保证宽矩阵与公式在桌面与移动端均无错位与溢出；新增 `<mark>` 高亮与 `.sl-task` / `.sl-task-done` 任务方框样式。
+- 若标题文本已以数字或中文序号（如 `1.`、`1.1`、`一、`）开头则自动跳过，避免重复编号；新闻海报标题（`.news-featured-title`）、词条主标题（`.kh-entry-title`）、侧栏与弹窗内标题，以及带 `data-no-toc` 属性的标题或其后代均不参与目录与编号。

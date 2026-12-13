@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>牧羊人图书馆 - 2026年12月13日 更新日志</title>
+<meta name="description" content="牧羊人图书馆 - 存放所有知识之地">
+<meta name="keywords" content="图书馆,知识,学习,牧羊人">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/library-refit.css">
+<script>(function(){var d={};try{d=JSON.parse(localStorage.getItem('sl_site-pref')||'{}')||{}}catch(e){}var h=document.documentElement;function s(k,v){h.setAttribute('data-sl-'+k,d[k]||v)}s('palette','classic');s('type','songti');s('size','normal');s('measure','normal');h.setAttribute('data-sl-indent',d.indent===false?'off':'on');var m='system';try{m=JSON.parse(localStorage.getItem('sl_theme')||'"system"')}catch(e){}var k=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;h.setAttribute('data-sl-variant',(m==='dark'||(m==='system'&&k))?'dark':'light')})();</script>
+</head>
+<body>
+<header class="main-container logo-align">
+  <div class="logo-header-row"><img src="../image/logo.png" class="logo-border logo-container logo-img-custom" alt="牧羊人图书馆 Logo"><img src="../image/logo_text.png" class="logo-size logo-size-custom" alt="牧羊人图书馆"></div>
+  <div class="slogan-container">
+    <hr class="slogan-line slogan-line-left">
+    <span class="slogan-text">存放所有知识之地</span>
+    <hr class="slogan-line slogan-line-right">
+  </div>
+  <div class="section-padding page-title-main">2026年12月13日 更新日志</div>
+</header>
+
+<main class="content-row content-bg-white">
+  <div class="content-width-limiter">
+    <div class="content-main">
+      <div class="quote-box-grey">
+        <div class="left-align">2026-12-13 · 修复正文公式/H1 抢占收藏按钮与矩阵渲染异常 · 扩展全站 H1–H6 标题体系与六级自动编号 · 数学公式与高亮/任务列表样式补齐 · alpha-029</div>
+      </div>
+
+      <section class="notice-header page-header-section">
+        <h2 id="section-1" class="section-title-text-main">一、主馆变更</h2>
+        <div class="section-content left-align">
+          <p><strong>1. 修复收藏按钮挂载锚点被正文 <code>&lt;h1&gt;</code> 抢占（<code>js/library-dynamic.js</code>）</strong></p>
+          <p>- <code>BM.addBtn()</code> 锚点查找优先级调整为 <code>.page-title-main</code> -&gt; <code>.kh-entry-title</code> -&gt; <code>header h1</code> -&gt; <code>.works-hero h1</code> -&gt; <code>h1</code>，避免文章正文包含 <code>&lt;h1&gt;</code>（含历史公式误解析生成的标题）时被误识别为页头并在正文内插入收藏按钮。</p>
+          <p><strong>2. 全站标题体系扩展至 H1–H6 与六级自动编号（<code>css/style.css</code>、<code>css/library-refit.css</code>、<code>js/library-dynamic.js</code>）</strong></p>
+          <p>- <code>css/style.css</code> 补全 <code>.left-align</code>、<code>.content-main</code>、<code>.kh-content</code> 下 H1–H6 正文标题排版阶梯，以及目录 <code>.auto-toc-level-1</code> 至 <code>.auto-toc-level-6</code> 逐级缩进样式。</p>
+          <p>- <code>css/library-refit.css</code> 将正文与知识馆标题字号阶梯由 <code>h1..h4</code> 完整扩展至 <code>h1..h6</code>。</p>
+          <p>- <code>TOC.init()</code> 扫描范围扩展至 <code>h1</code>–<code>h6</code>（自动排除页头、海报新闻、图谱面板、侧栏、目录及弹窗内标题），按页面实际最低标题级别动态生成六级层级数字序号（<code>1.</code>、<code>1.1</code>、<code>1.1.1</code> 等）。</p>
+          <p>- <code>HistoryViewer.extractBodyLines</code> 同步纳入 <code>h5</code>、<code>h6</code> 并在比对前剥离 <code>.sl-heading-num</code> 自动序号。</p>
+          <p><strong>3. 数学公式容器、高亮与任务列表样式（<code>css/style.css</code>、<code>css/library-refit.css</code>、<code>js/library-dynamic.js</code>）</strong></p>
+          <p>- 新增 <code>.sl-math-block</code>（块级居中、强制清除正文首行缩进与两端对齐干扰、支持横向滚动防溢出）、<code>.sl-math-inline</code> 与 <code>mjx-container</code> 溢出保护样式，并同步补充至 <code>StyleEnforcer</code> 兜底样式段。</p>
+          <p>- 新增 <code>&lt;mark&gt;</code> 文本高亮样式与 <code>.sl-task</code> / <code>.sl-task-done</code> / <code>ul.sl-task-list</code> / <code>li.sl-task-item</code> 任务列表样式，全部遵循扁平零圆角（<code>border-radius: 0</code>）与六套主题令牌规范。</p>
+          <p><strong>4. 全局版本号递增</strong></p>
+          <p>- <code>js/library-dynamic.js</code> 中的 <code>var Ver</code> 升级至 <code>alpha-029</code>，通过 <code>node --check</code> 语法校验。</p>
+        </div>
+      </section>
+
+      <section class="notice-header page-header-section">
+        <h2 id="section-2" class="section-title-text-main">二、知识馆变更</h2>
+        <div class="section-content left-align">
+          <p><strong>1. 知识词条全面接入 H1–H6 标题体系与公式排版保护</strong></p>
+          <p>- 知识词条页同步继承 H1–H6 完整字号阶梯、六级目录自动编号及 <code>.sl-math-block</code> / <code>mjx-container</code> 居中防溢出样式。</p>
+          <p>- <code>BM.addBtn()</code> 明确优先挂载到 <code>.kh-entry-title</code>，确保词条正文使用 <code>&lt;h1&gt;</code> 或矩阵公式时不再在正文内部出现收藏按钮。</p>
+        </div>
+      </section>
+
+      <section class="notice-header page-header-section">
+        <h2 id="section-3" class="section-title-text-main">三、规范变更</h2>
+        <div class="section-content left-align">
+          <p><strong>1. 视觉组件标准与网站规范四处同步</strong></p>
+          <p>- 同步更新 <code>.trae/rules/visual-components.md</code>、<code>library/visual-components.html</code>、<code>.zcode/skills/sl-visual-components/SKILL.md</code> 与 <code>.reasonix/skills/sl-visual-components/SKILL.md</code>（补齐 H1–H6 标题与六级自动编号、<code>.sl-math-block</code> / <code>.sl-math-inline</code>、<code>&lt;mark&gt;</code> 高亮与 <code>.sl-task</code> 任务列表规范及展示示例）；同步 <code>project_rules.md</code> 与两套 <code>sl-website-rules</code> 至 <code>alpha-029</code>。</p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="footer-row footer-row-alt footer-gradient">
+  <div class="nav-center">
+    <div class="padding-10 copyright-color copyright-text">&copy; 2026 薛柯道 KeDao Xue 牧羊人图书馆 Shepherd's Library<br>保留所有权利 未经许可，不得擅自转载、修改或用于商业用途<br></div>
+  </div>
+</footer>
+
+<div class="mobile-nav">
+  <div class="mobile-nav-title">便携式导航仪</div>
+  <div class="mobile-nav-links">
+    <a href="../index.html" class="mobile-nav-link">图书馆主页</a>
+    <a href="../library/intro.html" class="mobile-nav-link">图书馆入门</a>
+    <a href="../library/rule.html" class="mobile-nav-link">图书馆规则</a>
+    <a href="../library/feature.html" class="mobile-nav-link">图书馆功能</a>
+    <a href="../navigator.html" target="_blank" class="mobile-nav-link">导航枢纽</a>
+  </div>
+</div>
+
+<div class="quick-nav">
+  <div class="quick-nav-title">便携式导航仪</div>
+  <div class="quick-nav-hint">光标移到此处展开</div>
+  <div class="quick-nav-content">
+    <a href="../index.html" class="quick-nav-item">图书馆主页</a>
+    <a href="../library/intro.html" class="quick-nav-item">图书馆入门</a>
+    <a href="../library/rule.html" class="quick-nav-item">图书馆规则</a>
+    <a href="../library/feature.html" class="quick-nav-item">图书馆功能</a>
+  </div>
+</div>
+
+<button title="回到顶部" aria-label="回到顶部" class="float-button back-to-top">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<button title="导航枢纽" aria-label="导航枢纽" class="float-button nav-hub">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+</button>
+
+<script src="../js/library-dynamic.js"></script>
+</body>
+</html>
