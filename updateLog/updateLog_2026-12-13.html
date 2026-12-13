@@ -25,7 +25,7 @@
   <div class="content-width-limiter">
     <div class="content-main">
       <div class="quote-box-grey">
-        <div class="left-align">2026-12-13 · 文章 Markdown 渲染域与站点外壳正式分离（css/article-markdown.css + .sl-md-article）· 修复正文 H1 抢占收藏按钮与矩阵公式拆行 · 全站 H1–H6 与六级自动编号 · alpha-030</div>
+        <div class="left-align">2026-12-13 · 修正动态目录 H 级字号倒置与悬浮目录按钮/面板主题联动 · 新增「预上传文章」分类与专用子页面 · 同步分离文章 Markdown 渲染域与全站 H1–H6 · alpha-031</div>
       </div>
 
       <section class="notice-header page-header-section">
@@ -41,8 +41,13 @@
           <p>- <code>TOC.init()</code> 扫描范围扩展至 <code>h1</code>–<code>h6</code>（自动排除页头、海报新闻、图谱面板、侧栏、目录、弹窗及 <code>data-no-toc</code> 示例），按页面实际最高级标题动态生成六级层级数字序号（<code>1.</code>、<code>1.1</code>、<code>1.1.1</code> 等）；<code>HistoryViewer</code> 同步纳入 <code>h5</code>、<code>h6</code> 并在比对前剥离 <code>.sl-heading-num</code>。</p>
           <p><strong>4. 数学公式容器、高亮与任务列表样式（<code>css/style.css</code>、<code>css/library-refit.css</code>、<code>js/library-dynamic.js</code>）</strong></p>
           <p>- 新增 <code>.sl-math-block</code>、<code>.sl-math-inline</code>、<code>mjx-container</code> 溢出保护样式、<code>&lt;mark&gt;</code> 高亮与 <code>.sl-task</code> / <code>.sl-task-done</code> 任务方框样式，并全部同步至 <code>StyleEnforcer</code> 兜底段（兼顾存量历史页面）。</p>
-          <p><strong>5. 全局版本号递增</strong></p>
-          <p>- <code>js/library-dynamic.js</code> 中的 <code>var Ver</code> 推进至 <code>alpha-030</code>（同日含 <code>alpha-029</code> 扩展），通过 <code>node --check</code> 语法校验。</p>
+          <p><strong>5. 修复动态目录 H 级字号倒置与悬浮目录按钮主题联动（<code>css/style.css</code>、<code>js/library-dynamic.js</code>）</strong></p>
+          <p>- 修复 <code>.auto-toc-level-3</code> 至 <code>.auto-toc-level-6</code> 原先使用 <code>em</code> 相对父容器正文大字号导致比 <code>level-1</code>/<code>level-2</code>（<code>13px</code>）更大的倒置缺陷，统一改为显式递减像素阶梯（<code>14px -&gt; 13px -&gt; 12.2px -&gt; 11.6px -&gt; 11.1px -&gt; 10.6px</code>），H 数字越小字号严格越大。</p>
+          <p>- 悬浮目录按钮（<code>#sl-toc-float-btn</code>）将原生彩色书本字符替换为随 <code>currentColor</code> 变色的单线内联 SVG 图标，并将按钮与悬浮目录面板（<code>#sl-toc-float-panel</code>）在 <code>StyleEnforcer</code> 中的全部硬编码色值改回主题令牌（<code>--color-bg</code> / <code>--color-accent</code> / <code>--color-text</code> / <code>--color-border</code>），随六套配色与明暗切换实时联动。</p>
+          <p><strong>6. 新增「预上传文章」分类与专用预览子页面（<code>library/prelaunch/index.html</code>、<code>library/library.html</code>、<code>en/library/library.html</code>）</strong></p>
+          <p>- 新建 <code>library/prelaunch/index.html</code> 专门展示静默预上传的长篇文章（点击即阅读），在中英文 <code>library.html</code> 末尾新增「预上传文章 / Pre-Launch Articles」分类入口；预上线期间文章不进入主页新闻、最新文章横幅、主要文章分类列表与站内搜索。</p>
+          <p><strong>7. 全局版本号递增</strong></p>
+          <p>- <code>js/library-dynamic.js</code> 中的 <code>var Ver</code> 推进至 <code>alpha-031</code>（同日含 <code>alpha-029</code> / <code>alpha-030</code> 扩展），通过 <code>node --check</code> 语法校验。</p>
         </div>
       </section>
 
@@ -59,7 +64,7 @@
         <h2 id="section-3" class="section-title-text-main">三、规范变更</h2>
         <div class="section-content left-align">
           <p><strong>1. 视觉组件标准与网站规范四处同步</strong></p>
-          <p>- 同步更新 <code>.trae/rules/visual-components.md</code>、<code>library/visual-components.html</code>、<code>.zcode/skills/sl-visual-components/SKILL.md</code> 与 <code>.reasonix/skills/sl-visual-components/SKILL.md</code>（纳入 <code>css/article-markdown.css</code> / <code>.sl-md-article</code> 正文渲染域分离、H1–H6 与六级自动编号、<code>.sl-math-block</code> / <code>mjx-container</code>、<code>&lt;mark&gt;</code> 高亮与 <code>.sl-task</code> 任务方框）；同步 <code>project_rules.md</code> 与两套 <code>sl-website-rules</code> 至 <code>alpha-030</code>。</p>
+          <p>- 同步更新 <code>.trae/rules/visual-components.md</code>、<code>library/visual-components.html</code>、<code>.zcode/skills/sl-visual-components/SKILL.md</code> 与 <code>.reasonix/skills/sl-visual-components/SKILL.md</code>（纳入 <code>css/article-markdown.css</code> / <code>.sl-md-article</code> 正文渲染域分离、悬浮目录字号阶梯修正与 SVG 主题按钮、H1–H6 与六级自动编号、<code>.sl-math-block</code> / <code>mjx-container</code>、<code>&lt;mark&gt;</code> 高亮与 <code>.sl-task</code> 任务方框）；同步 <code>project_rules.md</code> 与两套 <code>sl-website-rules</code> 至 <code>alpha-031</code>。</p>
         </div>
       </section>
 

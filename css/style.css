@@ -3721,37 +3721,41 @@ details details {
   color: var(--color-accent);
   border-left-color: var(--color-accent);
   font-weight: 600;
-  background-color: rgba(44, 62, 80, 0.06);
+  background-color: var(--color-bg-muted);
 }
 
 .auto-toc-level-1 {
   padding-left: 10px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text);
 }
 
 .auto-toc-level-2 {
   padding-left: 16px;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .auto-toc-level-3 {
   padding-left: 24px;
-  font-size: 0.94em;
+  font-size: 12.2px;
 }
 
 .auto-toc-level-4 {
   padding-left: 32px;
-  font-size: 0.9em;
+  font-size: 11.6px;
 }
 
 .auto-toc-level-5 {
   padding-left: 40px;
-  font-size: 0.87em;
+  font-size: 11.1px;
   color: var(--color-text-light);
 }
 
 .auto-toc-level-6 {
   padding-left: 48px;
-  font-size: 0.84em;
+  font-size: 10.6px;
   color: var(--color-text-light);
 }
 

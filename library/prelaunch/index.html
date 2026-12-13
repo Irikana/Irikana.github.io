@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>牧羊人图书馆 - 预上传文章预览区</title>
+<meta name="description" content="牧羊人图书馆 - 预上传文章预览区">
+<meta name="keywords" content="图书馆,知识,预上传,预览上线,牧羊人">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/library-refit.css">
+<script>(function(){var d={};try{d=JSON.parse(localStorage.getItem('sl_site-pref')||'{}')||{}}catch(e){}var h=document.documentElement;function s(k,v){h.setAttribute('data-sl-'+k,d[k]||v)}s('palette','classic');s('type','songti');s('size','normal');s('measure','normal');h.setAttribute('data-sl-indent',d.indent===false?'off':'on');var m='system';try{m=JSON.parse(localStorage.getItem('sl_theme')||'"system"')}catch(e){}var k=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;h.setAttribute('data-sl-variant',(m==='dark'||(m==='system'&&k))?'dark':'light')})();</script>
+</head>
+<body>
+<header>
+<div class="main-container">
+  <div class="logo-align"><div class="logo-header-row"><img src="../../image/logo.png" class="logo-border logo-container logo-img-custom" alt="牧羊人图书馆 Logo"><img src="../../image/logo_text.png" class="logo-size logo-size-custom" alt="牧羊人图书馆"></div>
+    <div class="slogan-container">
+      <hr class="slogan-line slogan-line-left">
+      <span class="slogan-text">存放所有知识之地</span>
+      <hr class="slogan-line slogan-line-right">
+    </div>
+    <div class="section-padding page-title-main">预上传文章</div>
+  </div>
+</div>
+</header>
+
+<main>
+<div class="content-row content-bg-white">
+  <div class="content-width-limiter">
+    <div class="content-main">
+      <div class="quote-box-grey">
+        此页面展示已通过静默预上传机制同步至仓库、但尚未正式上线的长篇或打磨中文章。这些文章暂不显示于主页新闻板块与主要文章分类列表；确认完成撰写并正式上线后，将自动移入对应正式分类。点击下方卡片即可进入阅读。
+      </div>
+
+      <h3 id="section-prelaunch-list" class="subsection-header">当前预上线文章</h3>
+      <div class="section-content">
+        <ul class="article-list" id="prelaunch-list">
+        </ul>
+        <p class="prelaunch-empty">当前暂无预上传文章。</p>
+      </div>
+
+      <div class="left-align" style="margin-top: 24px;">
+        <p><a href="../library.html">返回图书馆入口</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+<div class="footer-row footer-row-alt footer-gradient">
+  <div class="nav-center">
+    <div class="padding-10 copyright-color copyright-text">&copy; 2026 薛柯道 KeDao Xue 牧羊人图书馆 Shepherd's Library<br>保留所有权利 未经许可，不得擅自转载、修改或用于商业用途<br></div>
+  </div>
+</div>
+</footer>
+
+<div class="mobile-nav">
+  <div class="mobile-nav-title">便携式导航仪</div>
+  <div class="mobile-nav-links">
+    <a href="../../index.html" class="mobile-nav-link">图书馆主页</a>
+    <a href="../intro.html" class="mobile-nav-link">图书馆入门</a>
+    <a href="../rule.html" class="mobile-nav-link">图书馆规则</a>
+    <a href="../feature.html" class="mobile-nav-link">图书馆功能</a>
+    <a href="../library.html" class="mobile-nav-link">图书馆入口</a>
+    <a href="../../navigator.html" target="_blank" class="mobile-nav-link">导航枢纽</a>
+  </div>
+</div>
+
+<div class="quick-nav">
+  <div class="quick-nav-title">便携式导航仪</div>
+  <div class="quick-nav-hint">光标移到此处展开</div>
+  <div class="quick-nav-content">
+    <a href="../../index.html" class="quick-nav-item">图书馆主页</a>
+    <a href="../intro.html" class="quick-nav-item">图书馆入门</a>
+    <a href="../rule.html" class="quick-nav-item">图书馆规则</a>
+    <a href="../feature.html" class="quick-nav-item">图书馆功能</a>
+    <a href="../library.html" class="quick-nav-item">图书馆入口</a>
+  </div>
+</div>
+
+<button title="回到顶部" aria-label="回到顶部" class="float-button back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<button title="导航枢纽" aria-label="导航枢纽" class="float-button nav-hub" onclick="window.open('../../navigator.html','_blank')">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+</button>
+
+<script src="../../js/library-dynamic.js"></script>
+</body>
+</html>

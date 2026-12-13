@@ -1307,7 +1307,7 @@ document.body.appendChild(bar);
 
 ## 16. 悬浮目录按钮 — `#sl-toc-float-btn` / `.sl-toc-float-panel`
 
-**用途**：页面左侧始终可见的 📖 按钮。点击弹出目录面板，无需回到页面顶部即可导航。内联目录已隐藏，此按钮是访问目录的唯一方式。
+**用途**：页面左侧始终可见的悬浮目录按钮（内联单线 SVG 书本图标，严格随六套主题配色与明暗令牌联动）。点击弹出目录面板，无需回到页面顶部即可导航；目录层级字号使用显式递减像素值（`.auto-toc-level-1..6` 从 `14px` 逐级递减至 `10.6px`），避免 `em` 继承正文大字号造成 H 级越深反而更大的倒挂。内联目录已隐藏，此按钮是访问目录的唯一方式。
 
 **核心组件**：
 
@@ -1746,10 +1746,10 @@ function greet() {
 | 四级 | `.subsection-header` | 15.5 ~ 16.5px | 字距 2.4px + `::after` 横贯细线 |
 | 五级 | `.sub-subsection-header` | 15px | 弱色无竖线 |
 
-### 9.8 标题自动数字序号与正文 H1–H6（`.sl-heading-num` / `.sl-md-article`，alpha-028 / alpha-029 / alpha-030 扩展）
+### 9.8 标题自动数字序号与正文 H1–H6（`.sl-heading-num` / `.sl-md-article`，alpha-028 / alpha-029 / alpha-030 / alpha-031 扩展）
 
 - 文章与词条正文渲染域已由 `css/article-markdown.css`（`.sl-md-article`）与图书馆站点外壳彻底分离，只复用主题色板与字体令牌；`.sl-md-article` 显式关闭首行缩进、两端对齐、首字下沉 `::first-letter` 及 SVG `max-width` 压缩，避免网站级样式干扰 MathJax 矩阵渲染。
-- 由 `js/library-dynamic.js` 的 `TOC.init()` 在目录扫描阶段统一支持 `h1`–`h6` 六级标题：以页面内实际出现的最高级标题为根层级动态计算多级数字序号（`1.`、`1.1`、`1.1.1`…），同步前置 `.sl-heading-num` 并写入悬浮目录（`.auto-toc-level-1` 至 `.auto-toc-level-6`）。
+- 由 `js/library-dynamic.js` 的 `TOC.init()` 在目录扫描阶段统一支持 `h1`–`h6` 六级标题：以页面内实际出现的最高级标题为根层级动态计算多级数字序号（`1.`、`1.1`、`1.1.1`…），同步前置 `.sl-heading-num` 并写入悬浮目录（`.auto-toc-level-1` 至 `.auto-toc-level-6`，采用逐级递减 `px` 字号 `14px -> 10.6px`，悬浮按钮与面板颜色统一绑定 `var(--color-bg)` / `var(--color-accent)` / `var(--color-text)`）。
 - 样式在 `css/article-markdown.css`、`css/style.css` 与 `css/library-refit.css` 均完整覆盖 `.sl-md-article h1..h6` / `.content-main h1..h6` / `.left-align h1..h6` / `.kh-content h1..h6` 逐级递减字号阶梯。
 - 收藏按钮（`BM.addBtn`）显式跳过 `.sl-md-article` / `.left-align` / `.kh-content` 内部所有 `<h1>`，正文 `<h1>` 绝不会再抢占收藏按钮。
 - 数学公式包裹容器 `.sl-math-block`（独立居中、禁用首行缩进与字母间距、横向溢出可滚）与 `.sl-math-inline` 配合 `mjx-container`、`mjx-container *` 与 `mjx-container svg` 样式，保证宽矩阵与等式在桌面与移动端均无错位、不拆行、不溢出；新增 `<mark>` 高亮与 `.sl-task` / `.sl-task-done` 任务方框样式。
