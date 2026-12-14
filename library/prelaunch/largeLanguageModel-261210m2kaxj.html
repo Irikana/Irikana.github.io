@@ -47,11 +47,11 @@ MathJax = {
         </div>
       <div class="article-meta-item">
           <span class="article-meta-label">发布日期：</span>
-          <span class="article-meta-value">2026年12月14日 15:08</span>
+          <span class="article-meta-value">2026年12月14日 16:09</span>
         </div>
       <div class="article-meta-item">
           <span class="article-meta-label">最后改动：</span>
-          <span class="article-meta-value" data-last-modified="true">2026年12月14日 15:08</span>
+          <span class="article-meta-value" data-last-modified="true">2026年12月14日 16:09</span>
         </div>
       <div class="article-meta-item">
           <span class="article-meta-label">文章性质：</span>
@@ -93,7 +93,8 @@ MathJax = {
 <div class="quote-box-grey"><p>用户：你是一名专业的游戏开发者，现在请为游戏添加一些新功能...</p></div>
 
 <p><strong>提示词（Prompt）</strong>指的是在与大模型互动时，用户直接发送给大模型的内容。我最开始会把它和推动（Promote）混淆在一起，因为它们对应的英语单词很像，我当时还不理解为什么推动是提示词呢，为了给自己一个满意的解释，我只能说服自己，提示词就是用于推动大模型工作的词句，这也真的只是让我自己满意了而已，后来在网上看到有人和我犯了同样的错误被纠正之后，我才知道有Prompt一词。</p>
-<p>在大模型变得非常聪明之前，提示词是非常重要的，2025年一整年里大模型的发展和进步是最引人注目和明显的，在这之前的大模型还没有那么强的能力去从简短的提示词本身出发，联想到所有用户在对话中可能的需求，所以在一段时间里，我们流行相互分享各种无比详细和精确的提示词，这正是为了明确大模型在每一步都应该做什么，从而减少犯错，提高它们工作的交付成果的质量。</p>
+<h3>Prompt Engineering（提示词工程）</h3>
+<p>在大模型变得非常聪明之前，提示词是非常重要的，2025年一整年里大模型的发展和进步是最引人注目和明显的，在这之前的大模型还没有那么强的能力去从简短的提示词本身出发，联想到所有用户在对话中可能的需求，所以在一段时间里，我们流行相互分享各种无比详细和精确的提示词，这正是为了明确大模型在每一步都应该做什么，从而减少犯错，提高它们工作的交付成果的质量。这样的工作我们称之为<strong>提示词工程（Prompt Engineering）</strong>，换言之，如果一个人的提示词工程做的越好，他就越能用大模型做出更好的成果。</p>
 <h3>系统提示词</h3>
 <p>我想像本节开头给出的例子那样告诉大模型一个身份能提高工作质量的原因，是因为大模型在工作时，实际上依赖于提示词来进行推理，可以想象，&quot;因为你是专业的游戏开发者，所以你会这么做，而不是那么做&quot;是合理的，实际上，身份提示因此能让大模型的注意力转移至特定的专业领域，从而更轻松的利用相关的知识框架和表达方式，这个技巧直到今天也是有用的，用户对话时所使用的平台或训练它们的厂商会给它们一个先于对话的提示词，称为<strong>系统提示词（System Prompt）</strong>，这也常常用于管理模型行为风格和明确行为界限，可见提示词对大模型工作的重要性。</p>
 <h3>不同大模型之间交互方式的差异</h3>
@@ -132,14 +133,13 @@ $$</span></p>
 <p><span class="sl-math-block">$$
 \begin{pmatrix} z_1 \\ z_2 \end{pmatrix} = \begin{pmatrix} w_{11} &amp; w_{12} \\ w_{21} &amp; w_{22} \end{pmatrix} \begin{pmatrix} a_1 \\ a_2 \end{pmatrix} + \begin{pmatrix} b_1 \\ b_2 \end{pmatrix}
 $$</span></p>
-<p>$$
-$$
-<span class="sl-math-block">$$
-\begin{pmatrix} a_1^{(l)} \\ a_2^{(l)} \end{pmatrix} 
-= f\left( \begin{pmatrix} z_1 \\ z_2 \end{pmatrix} \right)
-$$</span>
-$$
-$$</p>
+<p>$$</p>
+<p>$$</p>
+<p><span class="sl-math-block">$$
+\begin{pmatrix} a_1^{(l)} \\ a_2^{(l)} \end{pmatrix} = f\left( \begin{pmatrix} z_1 \\ z_2 \end{pmatrix} \right)
+$$</span></p>
+<p>$$</p>
+<p>$$</p>
 <p>顺带一提，在计算机领域，所谓的向量是数组的一种，就像名字一样，是数字的组合，不过顺序仍然是重要的，向量就是一维的数组，矩阵就是二维的数组，而三维以及三维以上的数组是数学上的张量。用一句话来大致描述这个公式，就是某一层神经中的某个神经元，它容纳的数字由上一层中所有神经元的加权和加上偏置决定。</p>
 <h3>参数量</h3>
 <h4>总参数</h4>
@@ -162,7 +162,17 @@ $$</p>
 <h4>OpenClaw的出现</h4>
 <p>2025年11月，奥地利软件工程师彼得·斯坦伯格推出了一个软件工具，我们称之为<strong>智能体（Agent）</strong>，用户在电脑上安装该软件后，能够直接让LLM读取并使用电脑或者当前系统环境下的终端，文件，数据等各种内容，它也能做AI IDE做的事情，它甚至可以做的更多，包括各种电脑操作比如操控电脑发邮件，发信息，甚至能在你的电脑上通过手机跟你聊天，这意味着如果你想使用手机和OpenClaw说，嘿，帮我把D盘下的Homework目录里的作业完成，并在完成后通知我——这是完全可以办到的。</p>
 <p>这在当时引起了非常大范围内的轰动，包括我在内的大多数稍微关注LLM的群体，都被网络推送了这个新闻，有些人也许尝试了，可惜我并没有真正用它来工作，因为当时我在为其他事情而焦虑，并且没有想过后来LLM能有多么大的进展，后来的事情我们也都看到了，从2025年11月OpenClaw的推出，到2026年11月有人尝试用Claude证明黎曼猜想，只用了一年。</p>
-<p>OpenClaw的出现也许在一定程度上提醒人们，我们可以这样与LLM互动，并让它真真正正的干活。所以，后来的LLM领域，出现了</p>
+<p>OpenClaw的出现也许在一定程度上提醒人们，我们可以这样与LLM互动，并让它真真正正的干活。所以，后来的LLM领域，出现了各种各样的变体，社区先后模仿着OpenClaw的方式，把LLM作为干活的主体而不是人。</p>
+<h4>Harness Engineering（Harness工程）</h4>
+<p>OpenClaw的做法让人们意识到，让LLM作为一个软件的主体，来帮助人们工作是完全可行，并且已经实现了一部分的，因此，在很多变体出现后，社区开始关注如何为LLM提供安全可控并且工具足够多的工作环境。</p>
+<p>2026年2月11日，OpenAI的Ryan Lopopolo在官方博客发表了《Harness Engineering: Leveraging Codex in an Agent-First World》，文中给出</p>
+<p><span class="sl-math-block">$$
+Agent = Model + Harness
+$$</span></p>
+<p>Agent就是本章要讨论的智能体，它等于一个Model（模型）加上Harness，我们现在知道LLM可以是一个模型，那么什么是Harness？其实，Harness就是由OpenClaw的模式衍生并推广得到的，它其实就是一种软件工具，在提取了OpenClaw之后，精炼出来的概念，比如，深度求索的DeepSeek Harness是一个Harness，腾讯的WorkBuddy也可以说是一个Harness，智谱（GLM系列模型是他们发布的）的ZCode，阿里巴巴千问（他们发布Qwen系列模型）的Qoder，还有OpenAI的Codex，Anthropic的Claude Code，它们都是Harness。</p>
+<p>Harness要解决的问题是，我们人类应该如何驾驭大模型，它的出现是因为LLM足够聪明，以至于我们不需要大费周章的做提示词工程（让提示词变得更好的工作），转而关注其他事情，就能够让LLM很好的工作。</p>
+<h4>技能（Skill）</h4>
+<p>比如说，我把我的工作习惯和适用于一整个项目的规则，写进一个文件里，然后每次工作时让LLM自动阅读该文件，那么我就没有必要再在提示词里明确和提醒它应该注意什么了，这也就是我们称之为<strong>技能（Skill）</strong>的文件，实际上，它其实就是一个文本文件，和txt后缀文件差别不大，唯一的区别是我们一般用一个格式来撰写它，成为markdown格式，保存下来的文件后缀改成md，就成了一个技能，把它导入Harness的对应位置，LLM就能在工作时自动读取了。</p>
       </div>
 
     </div>
