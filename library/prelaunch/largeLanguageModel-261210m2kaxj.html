@@ -47,11 +47,11 @@ MathJax = {
         </div>
       <div class="article-meta-item">
           <span class="article-meta-label">发布日期：</span>
-          <span class="article-meta-value">2026年12月13日 18:54</span>
+          <span class="article-meta-value">2026年12月14日 11:59</span>
         </div>
       <div class="article-meta-item">
           <span class="article-meta-label">最后改动：</span>
-          <span class="article-meta-value" data-last-modified="true">2026年12月13日 19:04</span>
+          <span class="article-meta-value" data-last-modified="true">2026年12月14日 13:29</span>
         </div>
       <div class="article-meta-item">
           <span class="article-meta-label">文章性质：</span>
@@ -141,6 +141,14 @@ $$</span></p>
 <h4>Dense与MoE架构</h4>
 <p>这种只激活总参数中一部分参数的架构叫<strong>MoE（Mixture of Experts，即混合专家）架构</strong>，此前提到的只有总参数，每次工作时所有参数一起激活的架构叫<strong>Dense（稠密）架构</strong>。</p>
 <p>我们举过Qwen3.8 27B作为例子，模型系列名后跟着的就是总参数，而对于MoE架构，我们拿2026年12月4日发布的Qwen4 35BA3B举例，其中模型系列名为Qwen4，后面的35BA3B分别代表着它具有35B的总参数，每次推理只激活3B参数，A代表Active（激活）。</p>
+<h2>Agent</h2>
+<h3>自动补全</h3>
+<p>2025年，LLM就像进行了一场激烈的大进化，在这一年里，LLM的进步非常明显，并且人们使用它的方式也大大改变，我们在1.1节里说到在2023年和2024年，我们主要通过对话的形式来与LLM交流，但如果一个程序员想要让LLM投入到他的工作当中去，光靠把一个代码片段复制到对话框里作为提示词是不够的，因为一个网站项目或者一个软件，游戏项目里代码之间的关联相当紧密，所以如果要修改一串代码，LLM不仅要知道这串代码写了什么，还需要知道包含这串代码在内的这一整个项目是做什么的。</p>
+<p>实际上在豆包和ChatGPT这些人工智能对话产品出现之前，就已经有人想过这个问题了，GitHub Copilot发布于2021年6月，它能够根据项目内容来辅助编程，当你在代码当中敲下几个字母时，它会<strong>提前预测</strong>你想要输入的词，并且这个预测是依靠项目内容的，比如在一个Minecraft的游戏模组项目中，我敲下End，在我的光标后就会出现er，这是因为Enderman和Ender Dragon是游戏中的内容。</p>
+<p>程序员可以通过接受和拒绝Copilot的预测，如果接受，那么er这两个字母就不需要程序员手动输入了，它会自动写入你的代码当中，这个过程就叫<strong>自动补全（Auto Completion）</strong>。这种辅助编程的方式被写进了插件，融入了各种编程平台的插件市场，程序员可以在GitHub之外的编程平台使用Copilot插件，来达到类似的效果，当然，他们不一定只有Copilot这一个选项，记得此时已经距离Transformer提出有近4年了，而这种插件+编程平台的使用形式一直持续到了2025年。顺带一提，我所说的编程平台多指<strong>IDE（Integrated Development Environment，即集成开发者环境）</strong>，只是为了方便理解，我刚刚只叫它们编程平台，因为实际上如果你愿意的话，Scratch也是一个编程平台，但它不是IDE，而只面向儿童或年轻的青少年学生作为编程入门。并且要注意的是，自动补全在LLM出现之前就已经存在了，但是我们关注的是LLM的使用方式，所以我们会再次提起它。</p>
+<p>这种IDE装上插件后，LLM终于可以更好的理解一个代码片段了，你可以让它看这一串代码，那一串代码，怎么修改，或自动补全。但是，它其实还是没有完美达到我们的需求，它只是从网页对话里跳脱出来，然而它没法直接</p>
+<h3>AI IDE</h3>
+<p>我们知道，当自动补全流行了一段时间之后，LLM越来越聪明，这时候仅仅作为插件来辅助程序员编程的形式已经落后了，换句话说，LLM理应当在更好更开放的条件下工作！2025年3月8日，我在我的QQ空间里发布了一条动态，内容是惊叹字节跳动发布的一个IDE</p>
       </div>
 
     </div>
