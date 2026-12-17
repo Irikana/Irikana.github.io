@@ -47,11 +47,11 @@ MathJax = {
         </div>
       <div class="article-meta-item">
           <span class="article-meta-label">发布日期：</span>
-          <span class="article-meta-value">2026年12月17日 11:54</span>
+          <span class="article-meta-value">2026年12月17日 17:29</span>
         </div>
       <div class="article-meta-item">
           <span class="article-meta-label">最后改动：</span>
-          <span class="article-meta-value" data-last-modified="true">2026年12月17日 11:56</span>
+          <span class="article-meta-value" data-last-modified="true">2026年12月17日 17:38</span>
         </div>
       <div class="article-meta-item">
           <span class="article-meta-label">文章性质：</span>
@@ -104,6 +104,13 @@ MathJax = {
 <h3>Transformer</h3>
 <p>这些神经系统也就是我们常说的模型，现在几乎都是基于一个由谷歌团队在2017年发布的论文<strong>《Attention Is All You Need》（注意力就是一切）</strong>中提出的Transformer架构训练出来的，据说起这个名字的原因是论文的其中一位作者是变形金刚（The Transformers）的粉丝。</p>
 <p>在该架构中，它们依靠一种被称为<strong>注意力（Attention）</strong>的机制来获得字与字之间的关系的，然后通过神经元之间的相互激活，在其广大的知识库中寻找最可能出现在某段话里最后一个字之后的字，关于激活和神经元，以及注意力的细节原理，我是通过3Blue1Brown的科普视频了解到的。</p>
+<h4>注意力机制</h4>
+<p>如果我们给LLM发送&quot;鹦鹉在整理羽毛，因为它的羽毛乱了&quot;这句话，在LLM读到&quot;它&quot;这个字时，它的注意力就会拿&quot;它&quot;去和在&quot;它&quot;前面的每个词去计算一遍关联程度，关联程度越高，就说明它越可能指的是这个词。此时我们把&quot;它&quot;叫做<strong>查询（Query）</strong>，而前面的每个词叫做<strong>键（Key）</strong>，如果在查询&quot;鹦鹉&quot;时发现关联程度高，我们就把&quot;鹦鹉&quot;的<strong>值（Value）</strong>用于接下来的推理，由于每个字词都可能作为查询去计算其与上文的关联程度，以及作为上文被下文计算关联程度，也都有可能与下文的关联程度高而被用于推理，所以，每个字词都有它的<span class="sl-math-inline">$Q$</span>，<span class="sl-math-inline">$K$</span>和<span class="sl-math-inline">$V$</span>。在这个例子当中，我们假设LLM经过了充足的训练，它能够分辨出这里的它指的是那只整理羽毛的鹦鹉（这么说来更合理一些），那么我们就说它在阅读&quot;它&quot;时<strong>注意</strong>到了上文的&quot;鹦鹉&quot;，这个注意的过程由</p>
+<p><span class="sl-math-block">$$
+\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\Big(\frac{QK^T}{\sqrt{d_k}}\Big)V
+$$</span></p>
+<p>给出。<span class="sl-math-inline">$K^{T}$</span>是K的转置，因为<span class="sl-math-inline">$Q$</span>，<span class="sl-math-inline">$K$</span>和<span class="sl-math-inline">$V$</span>在计算过程中都是以矩阵的形式存在的，<span class="sl-math-inline">$\sqrt{d_{k}}$</span>的目的是让上面的点积无量纲化，以排除可能的极端结果，<span class="sl-math-inline">$softmax$</span>是一个归一化函数，它把越靠近<span class="sl-math-inline">$-∞$</span>的数变成$0$，而把越靠近<span class="sl-math-inline">$+∞$</span>的数变成$1$，可以看出，注意力给出的是一个概率，且指出了该概率对应的值，也就是可能出现的下一个字词。</p>
+<p>Transformer中出现了注意力的地方叫做<strong>注意力头（Attention Head）</strong>，如果该注意力头用于计算Q与该句子中的关联程度，我们就把这种注意力叫<strong>自注意力（Self Attention）</strong>，如果该注意力头用于计算Q与其知识库或其他地方的关联程度，那么我们就说这种注意力是<strong>交叉注意力（Cross Attention）</strong>，多个注意力头一起并行计算，我们把这多个注意力头一起称为<strong>多头注意力（Multi-Head Attention）</strong>。</p>
 <h3>深度学习</h3>
 <p>3Blue1Brown的那一系列关于LLM原理的科普视频讲的是<strong>深度学习（Deep Learning）</strong>，也就是关于机器如何学习的内容，他把这些视频里放到了一个合集里，在B站和油管都能搜到，合集名字就是深度学习。他的视频虽然篇幅不短，但讲的非常棒，简单，容易理解又很深入。</p>
 <p>在3Blue1Brown的该系列视频中，以图像识别，具体来讲是手写字体识别开始，用手写数字0～9向我们展示机器是如何把图像拆成一小块一小块的<strong>碎块（即Token）</strong>，视频里，他让我们把<strong>神经元（Neuron）</strong>想象成一个装得下数字的容器，当这个数字是我们想要的时候，我们就说这个神经元被<strong>激活（Activated）</strong>了，这些数字的大小代表的就是图像小块的颜色或明暗程度。这些神经元组成一层一层的，进一步又组成整个神经系统，每一层神经中的每个神经元会容纳的数字会与一个系数相乘，成为一个项，就是数学课上老师说的这一项那一项的项，这一层的所有项加起来，再额外加上一个称为<strong>偏置（bias）</strong>的项，最后所有项作为自变量输入一个函数，函数再输出一个结果，作为下一层神经中每一个神经元容纳的数字，这样以此往复，达到最后一层时，每一个神经元代表数字0～9，记得我们说神经元可以容纳数字，在这一层里，数字越大就代表该神经网络越认为该数字是该神经元对应的数字。</p>
@@ -134,15 +141,7 @@ $$</span></p>
 \begin{pmatrix} z_1 \\ z_2 \end{pmatrix} = \begin{pmatrix} w_{11} &amp; w_{12} \\ w_{21} &amp; w_{22} \end{pmatrix} \begin{pmatrix} a_1 \\ a_2 \end{pmatrix} + \begin{pmatrix} b_1 \\ b_2 \end{pmatrix}
 $$</span></p>
 <p><span class="sl-math-block">$$
-&lt;/p&gt;
-&lt;p&gt;
-$$</span></p>
-<p><span class="sl-math-block">$$
 \begin{pmatrix} a_1^{(l)} \\ a_2^{(l)} \end{pmatrix} = f\left( \begin{pmatrix} z_1 \\ z_2 \end{pmatrix} \right)
-$$</span></p>
-<p><span class="sl-math-block">$$
-&lt;/p&gt;
-&lt;p&gt;
 $$</span></p>
 <p>顺带一提，在计算机领域，所谓的向量是数组的一种，就像名字一样，是数字的组合，不过顺序仍然是重要的，向量就是一维的数组，矩阵就是二维的数组，而三维以及三维以上的数组是数学上的张量。用一句话来大致描述这个公式，就是某一层神经中的某个神经元，它容纳的数字由上一层中所有神经元的加权和加上偏置决定。</p>
 <h3>参数量</h3>
@@ -185,8 +184,12 @@ $$</span></p>
 <h4>上下文（Context）</h4>
 <p>我们就这样自然而然的来到了上下文这个概念里，上面说的MCP是怎么让LLM知道它可以做什么和应该做什么的呢，或者说，MCP放在了哪里，能让LLM知道它能使用这个工具。<strong>上下文（Context）</strong>指的是LLM管理记忆的地方，在与LLM进行一段时间的对话后，如果你问它还记不记得你说过的话，它就会从这个地方里寻找你说的话，如果你的话还在上下文里，它就会说记得，如果不在上下文里则反之。<strong>上下文窗口（Context Window）</strong>指的是这个LLM一次最多能够记得多少信息。</p>
 <p>我们在第4.3节深度学习中提到过，模型是如何理解图像的，当时我们说一个手写数字的图片会被拆成一小块一小块的Token，然后以数字的形式被容纳进一个模型的某个神经网络中的第一层神经元，这里明确一下，模型理解图片和文字时，并不会像人类一样一个区域一个区域的理解，一个字一个字的理解，而是把它们拆成非常多的一个一个的小碎片，这里的小碎片并不一定是图像的某个颜色块或者一段话中的某个字，严格来讲，它只是数字，<strong>Token是LLM能够处理语言的最小单位，2026年3月后，我们也可以直接称之为词元</strong>。如果稍微有了解过一点点计算机的话，时刻记得，计算机只能理解0和1，也就是低电压和高电压。</p>
-<p>对于&quot;Language&quot;一词，LLM也许会拆成Lan和gua还有ge三个部分，这每个部分就是一个Token，我们就说当你向LLM发送Language时，它收到了这三个Token，这么做的原因是因为到了今天，人类已经发展出约7000种语言了，对LLM来讲这是明显不对等的，而且它的核心机制Transformer也无法并行处理包含Language在内的一段话里的每个单词。这也是为什么有些LLM会说Strawberry中会有两个r，因为它把Strawberry分成了straw/be/rry，我们可以看到，有两个Token中包含r，不过近期新发布的大模型更加聪明，应当不会犯这个错了。</p>
+<p>对于&quot;Language&quot;一词，LLM也许会拆成Lan和gua还有ge三个部分，这每个部分就是一个Token，我们就说当你向LLM发送Language时，它收到了这三个Token，这么做的原因是因为到了今天，人类已经发展出约7000种语言了，对LLM来讲这是明显不对等的，而且它的核心Transformer机制在处理包含Language在内的一段话里的每个单词时，会遇到冗余计算，降低推理效率。这也是为什么有些LLM会说Strawberry中会有两个r，因为它把Strawberry分成了straw/be/rry，我们可以看到，有两个Token中包含r，不过近期新发布的大模型更加聪明，应当不会犯这个错了。</p>
 <p>我们平常会说，这个模型拥有1M上下文，指的是1 Million（百万）上下文，它的意思就是这个模型一次能够记住1,000,000个Token，在我电脑里的2026年12月4日发布的Qwen4 35BA3B官方就宣称它原生支持1M上下文。K指的是Kilo（千），如果一个模型拥有256K的上下文，就说明它能一次记得256,000个Token，特别地，计算机储存领域有<span class="sl-math-inline">$1K=1024=2^{10}$</span>的传统，在这个情况下，256K=256*1024=262,144，即一次能记住262,144个Token，具体要看官方如何说明。</p>
+<h4>上下文缓存（Context Caching）</h4>
+<p>在harness当中，LLM得以将每轮对话中处理Token的过程记住，使得在之后的工作中可以尽可能减少重复劳动，这个机制就叫做<strong>上下文缓存（Context Caching）</strong>。举个例子，我在DeepSeek Harness中使用DeepSeek V4.1 Flash进行对话，第一轮对话的时候我说&quot;帮我计算函数<span class="sl-math-inline">$2x$</span>从0到20的积分&quot;，待它结束后我再发送&quot;帮我计算<span class="sl-math-inline">$2x$</span>从-30到40的积分&quot;，此时，LLM会从前几轮会话记住的东西里寻找它在新提示词下可能处理过的内容，在这个例子里，函数<span class="sl-math-inline">$2x$</span>和求积分本身是它已经处理过的内容，在新提示词下它们是可以照搬来复用的，于是它就会直接拿来用，这个时候，我们就说它<strong>缓存命中（Cache Hit）</strong>了，反之则为<strong>缓存未命中（Cache Miss）</strong>。很容易理解，因为不需要重复处理内容，缓存命中会减少LLM的推理成本，这就是为什么我们打开DeepSeek的定价页面，能看到缓存命中时的输入输出价格是比缓存未命中的价格明显更低。</p>
+<p><strong>输入（Input）</strong>可以大致认为是LLM在工作时，你告诉它的东西，它用的东西，它看到的东西，它思考的过程，而<strong>输出（Output）</strong>则可以大致认为是它在工作当中交付的内容，在刚才的例子当中，我们说的函数<strong>2x</strong>，积分范围，以及它的思考等都是输入，而它给出的积分值答案则是输出。</p>
+<p>更多关于缓存机制的核心是有关Transformer中<strong>KV Cache（Key-Value 缓存）</strong>的内容，我们也许在以后会再次提起来，与我们刚才说的类似，LLM会将处理过的<strong>键（Key）</strong>和<strong>值（Value）</strong>缓存起来，从而避免冗余计算，提高响应速度。</p>
       </div>
 
     </div>
